@@ -1,0 +1,20 @@
+{
+  "script": "tools/s1f_trace_pharma_ets.py",
+  "quick": false,
+  "configurations": 32,
+  "spec_equal_exp14": 32,
+  "max_ets_rmse_abs_diff": 1.7763568394002505e-15,
+  "n_fallback_folds_total": 8,
+  "runtime_min": 4.22,
+  "npz_sha256": "ef196551be1a7b6609145bdacb2934054e300f6e007de990f5aacd4e105a8bcc",
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}
