@@ -1,4 +1,8 @@
-"""Fixed locations used by every script in this repository."""
+"""Fixed locations used by every script in this repository.
+
+Scripts put `<repo>/src` on sys.path and import this package as `sag`; the pinned
+AR-LRX code is imported as `src.experiments` after `use_arlrx()`.
+"""
 from __future__ import annotations
 
 import sys

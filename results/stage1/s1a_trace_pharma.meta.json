@@ -1,0 +1,22 @@
+{
+  "script": "tools/s1a_trace_pharma.py",
+  "configurations": 32,
+  "internal_identical": 32,
+  "stored_test_pred_identical": 32,
+  "stored_gate_w_equal": 32,
+  "stored_params_equal": 32,
+  "max_stored_resid_r2_abs_diff": 9.71445146547012e-17,
+  "max_stored_test_rmse_abs_diff": 1.7763568394002505e-15,
+  "runtime_min": 3.96,
+  "npz_sha256": "ff09c152d6616299751f344b91a6970e99cfba553080d6135090b47bce2b6d34",
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}

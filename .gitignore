@@ -13,6 +13,7 @@ data/raw/
 
 # Quick smoke-test outputs and large prediction arrays
 results/_quick*/
+results/**/*_quick*
 results/**/*.npz
 
 # Editors and OS files

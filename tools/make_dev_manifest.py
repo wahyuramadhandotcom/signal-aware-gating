@@ -17,8 +17,8 @@ import hashlib
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.sag.paths import DEV_MANIFEST, DEV_RESULTS  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from sag.paths import DEV_MANIFEST, DEV_RESULTS  # noqa: E402
 
 TEXT_SUFFIXES = {".csv", ".json", ".md", ".log", ".tex", ".txt"}
 

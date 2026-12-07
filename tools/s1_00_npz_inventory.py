@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.sag.paths import DEV_RESULTS, RESULTS  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from sag.paths import DEV_RESULTS, RESULTS  # noqa: E402
 
 out_dir = RESULTS / "stage1"
 out_dir.mkdir(parents=True, exist_ok=True)
