@@ -26,9 +26,9 @@ not used to design it.
 
 The first-stage models, the residual hybrid, the experimental protocol (rules C1 to C8)
 and the development results come from the AR-LRX repository, included as a git submodule
-pinned to tag `v1.0-dissertation`:
+pinned to tag `v1.0-dissertation` (public code-only release, see decision D16):
 
-- code: `external/arlrx` (github.com/wahyuramadhandotcom/A-Hybrid-forecasting-model)
+- code: `external/arlrx`
 - paper: W. Ramadhan et al., AR-LRX: Robustness of Adaptive Residual Linear
   Regression-XGBoost Forecasting Across Pharmaceutical and Retail Demand Regimes,
   *International Journal of Intelligent Engineering and Systems*, 2026,
@@ -64,6 +64,13 @@ pip install -r requirements.txt
 Tree-based models reproduce bit for bit only on the same operating system (see
 `external/arlrx/REPRODUCE.md`, section 7). Every reported number comes from the
 reference machine.
+
+## Data
+
+Competition and public datasets are **not redistributed** in this repository. Download
+them from their sources (Rossmann, M5 and Favorita from Kaggle after accepting the
+competition rules; PharmaSales from its Kaggle dataset page), put them unmodified in
+`data/raw/<name>/`, and verify them against `data/manifests/<name>.sha256`.
 
 ## Development data
 

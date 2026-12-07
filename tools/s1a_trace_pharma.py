@@ -35,13 +35,13 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from sag.paths import ARLRX, DEV_RESULTS, RESULTS  # noqa: E402
+from sag.paths import DEV_RESULTS, RAW, RESULTS  # noqa: E402
 from sag.trace import A, P, trace_arlrx            # noqa: E402
 
 warnings.filterwarnings("ignore")
 CATEGORIES = ["M01AB", "M01AE", "N02BA", "N02BE", "N05B", "N05C", "R03", "R06"]
-GRANS = [("daily", ARLRX / "data/raw/pharma-sales/salesdaily.csv", 7),
-         ("weekly", ARLRX / "data/raw/pharma-sales/salesweekly.csv", 52)]
+GRANS = [("daily", RAW / "pharma-sales/salesdaily.csv", 7),
+         ("weekly", RAW / "pharma-sales/salesweekly.csv", 52)]
 MODEL = "AR-LRX [linear]"
 REF = "exp05c_pharma_arlrx"
 

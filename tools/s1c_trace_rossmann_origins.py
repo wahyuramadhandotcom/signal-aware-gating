@@ -29,11 +29,15 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from sag.paths import ARLRX, DEV_RESULTS, RESULTS  # noqa: E402
+from sag.paths import ARLRX, DEV_RESULTS, RAW, RESULTS  # noqa: E402
 from sag.trace import A, P, trace_arlrx            # noqa: E402
 
 sys.path.insert(0, str(ARLRX / "tools"))
 import exp07_rolling_origin as E7                   # noqa: E402
+
+# exp07 reads data/raw/... relative to its ROOT; point it to this repository's
+# data/raw (git-ignored copies of the competition data, see data/manifests/)
+E7.ROOT = str(RAW.parent.parent)
 
 warnings.filterwarnings("ignore")
 MODEL, KIND = "AR-LRX [struct_linear]", "struct_linear"

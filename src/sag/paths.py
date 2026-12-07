@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ARLRX = ROOT / "external" / "arlrx"                 # pinned submodule, tag v1.0-dissertation
+RAW = ROOT / "data" / "raw"                          # competition data, git-ignored
 DEV_RESULTS = ROOT / "data" / "dev" / "arlrx_results"
 DEV_MANIFEST = ROOT / "data" / "dev" / "arlrx_results.sha256"
 RESULTS = ROOT / "results"

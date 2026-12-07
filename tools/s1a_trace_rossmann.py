@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from sag.paths import ARLRX, DEV_RESULTS, RESULTS  # noqa: E402
+from sag.paths import DEV_RESULTS, RAW, RESULTS  # noqa: E402
 from sag.trace import A, P, trace_arlrx            # noqa: E402
 
 warnings.filterwarnings("ignore")
@@ -68,8 +68,7 @@ def main() -> int:
     out_dir = RESULTS / "stage1"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    frame = P.build_rossmann_frame(ARLRX / "data/raw/rossmann/train.csv",
-                                   ARLRX / "data/raw/rossmann/store.csv")
+    frame = P.build_rossmann_frame(RAW / "rossmann/train.csv", RAW / "rossmann/store.csv")
     grid = A.GRID_XGB_ARLRX
     if args.quick:
         keep = np.sort(frame["Store"].unique())[:80]
