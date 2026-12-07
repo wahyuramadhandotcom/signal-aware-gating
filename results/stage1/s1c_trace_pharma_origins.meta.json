@@ -1,0 +1,32 @@
+{
+  "script": "tools/s1c_trace_pharma_origins.py",
+  "quick": false,
+  "configurations": 128,
+  "all_checks_passed": 128,
+  "per_origin_passed": {
+    "0": 32,
+    "1": 32,
+    "2": 32,
+    "3": 32
+  },
+  "max_abs_diffs": {
+    "sto_test_pred_max_abs_diff": 0.0,
+    "sto_stage1_test_raw_max_abs_diff": 0.0,
+    "sto_test_correction_max_abs_diff": 0.0,
+    "sto_val_pred_max_abs_diff": 0.0,
+    "sto_resid_r2_abs_diff": 9.71445146547012e-17,
+    "sto_test_rmse_abs_diff": 1.7763568394002505e-15
+  },
+  "runtime_min": 8.07,
+  "npz_sha256": "13bbf298482510a8129d85dbf6676620095dd4a717d47d0c8d7cc1be11cbc539",
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}
