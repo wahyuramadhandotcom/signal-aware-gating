@@ -24,6 +24,8 @@ Gating rules (w used on the test block):
   sa_unc_lb   w* if the 5th bootstrap percentile of the uncentred R2res > 0, else 0
   *_b10       the same lower-bound rule, but only when validation holds at least MIN_BLOCKS
               (= 10) bootstrap time blocks; otherwise 0 (too little evidence)
+  sa_main     MAIN RULE (frozen, decision log D7-D8): w* if the 10th bootstrap percentile of
+              the uncentred R2res > 0 and validation holds >= MIN_BLOCKS blocks, else 0
   soft        w* x share of bootstrap replicates with R2res > 0          (K5)
 
 Outputs (results/stage1/): s1b_units.csv, s1b_rules.csv, s1b_correlations.csv, s1b.meta.json
@@ -48,7 +50,7 @@ SEED = 20261207
 STAGE = RESULTS / "stage1"
 MIN_BLOCKS = 10
 RULES = ["scalar", "ungated", "binary", "sa_point", "sa_lb", "sa_grid", "sa_uncent", "sa_unc_lb",
-         "sa_lb_b10", "sa_unc_lb_b10", "soft"]
+         "sa_lb_b10", "sa_unc_lb_b10", "sa_main", "soft"]
 ONOFF = [r for r in RULES if r != "soft"]
 
 
@@ -112,6 +114,7 @@ def analyse(u, rng):
          "sa_unc_lb": ws if lb_u > 0 else 0.0,
          "sa_lb_b10": ws if (lb > 0 and enough) else 0.0,
          "sa_unc_lb_b10": ws if (lb_u > 0 and enough) else 0.0,
+         "sa_main": ws if (float(np.percentile(boot_u, 10)) > 0 and enough) else 0.0,
          "soft": ws * share}
     y, s1, ct = u["y_test"], u["s1_test"], u["correction_test"]
     scales = {"model": (lambda a: a)}
@@ -121,6 +124,8 @@ def analyse(u, rng):
            "n_test": len(y), "n_blocks": n_blocks, "w_star": ws, "R2res": r2, "R2res_lb5": lb, "R2res_p95": float(np.percentile(boot, 95)),
            "R2res_share_pos": share, "R2res_grid_median": r2_grid, "R2res_uncentred": r2_unc,
            "R2res_uncentred_lb5": lb_u,
+           **{f"R2res_uncentred_p{q}": float(np.percentile(boot_u, q)) for q in (10, 15, 20, 25, 50)},
+           **{f"R2res_p{q}": float(np.percentile(boot, q)) for q in (10, 15, 20, 25, 50)},
            "val_gain_pct": (vr[j0] - vr[jb]) / vr[j0] * 100}
     assert abs(vr[jb] - vr.min()) < 1e-12
     for sname, inv in scales.items():

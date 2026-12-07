@@ -1,0 +1,49 @@
+set,statistic,percentile,n,n_used,n_worse_than_s1,worst_chg_vs_s1_pct,n_beneficial_switched_off,mean_chg_vs_s1_pct
+PharmaSales primary (20 distinct),uncentred,5,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),uncentred,10,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),uncentred,15,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),uncentred,20,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),uncentred,25,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),uncentred,50,20,2,2,4.481691174415017,4,0.259673534238014
+PharmaSales primary (20 distinct),centred,5,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),centred,10,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),centred,15,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),centred,20,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),centred,25,20,0,0,0.0,4,0.0
+PharmaSales primary (20 distinct),centred,50,20,0,0,0.0,4,0.0
+PharmaSales 4 origins (128),uncentred,5,128,1,0,0.0,38,-0.007435394587915114
+PharmaSales 4 origins (128),uncentred,10,128,1,0,0.0,38,-0.007435394587915114
+PharmaSales 4 origins (128),uncentred,15,128,3,2,2.429385740561515,38,0.014486706609641718
+PharmaSales 4 origins (128),uncentred,20,128,8,4,2.429385740561515,35,0.02214066931692692
+PharmaSales 4 origins (128),uncentred,25,128,10,6,3.9267572595274975,35,0.08349625149704407
+PharmaSales 4 origins (128),uncentred,50,128,24,15,3.9267572595274975,30,0.12346020647523429
+PharmaSales 4 origins (128),centred,5,128,0,0,0.0,39,0.0
+PharmaSales 4 origins (128),centred,10,128,1,0,0.0,38,-0.007435394587915114
+PharmaSales 4 origins (128),centred,15,128,1,0,0.0,38,-0.007435394587915114
+PharmaSales 4 origins (128),centred,20,128,1,0,0.0,38,-0.007435394587915114
+PharmaSales 4 origins (128),centred,25,128,1,0,0.0,38,-0.007435394587915114
+PharmaSales 4 origins (128),centred,50,128,10,3,2.429385740561515,32,-0.03767663191340574
+Rossmann primary (9),uncentred,5,9,8,0,0.0,1,-22.781733802378874
+Rossmann primary (9),uncentred,10,9,9,0,-2.726452646875853,0,-23.128058300833967
+Rossmann primary (9),uncentred,15,9,9,0,-2.726452646875853,0,-23.128058300833967
+Rossmann primary (9),uncentred,20,9,9,0,-2.726452646875853,0,-23.128058300833967
+Rossmann primary (9),uncentred,25,9,9,0,-2.726452646875853,0,-23.128058300833967
+Rossmann primary (9),uncentred,50,9,9,0,-2.726452646875853,0,-23.128058300833967
+Rossmann primary (9),centred,5,9,3,0,0.0,6,-15.276507449422802
+Rossmann primary (9),centred,10,9,5,0,0.0,4,-18.876398993295865
+Rossmann primary (9),centred,15,9,7,0,0.0,2,-22.47879461939267
+Rossmann primary (9),centred,20,9,7,0,0.0,2,-22.47879461939267
+Rossmann primary (9),centred,25,9,7,0,0.0,2,-22.47879461939267
+Rossmann primary (9),centred,50,9,7,0,0.0,2,-22.47879461939267
+Rossmann 4 origins (4),uncentred,5,4,3,0,0.0,1,-12.412627327622854
+Rossmann 4 origins (4),uncentred,10,4,4,0,-13.988470208731076,0,-15.983486072427581
+Rossmann 4 origins (4),uncentred,15,4,4,0,-13.988470208731076,0,-15.983486072427581
+Rossmann 4 origins (4),uncentred,20,4,4,0,-13.988470208731076,0,-15.983486072427581
+Rossmann 4 origins (4),uncentred,25,4,4,0,-13.988470208731076,0,-15.983486072427581
+Rossmann 4 origins (4),uncentred,50,4,4,0,-13.988470208731076,0,-15.983486072427581
+Rossmann 4 origins (4),centred,5,4,3,0,0.0,1,-12.412627327622854
+Rossmann 4 origins (4),centred,10,4,3,0,0.0,1,-12.412627327622854
+Rossmann 4 origins (4),centred,15,4,3,0,0.0,1,-12.412627327622854
+Rossmann 4 origins (4),centred,20,4,3,0,0.0,1,-12.412627327622854
+Rossmann 4 origins (4),centred,25,4,3,0,0.0,1,-12.412627327622854
+Rossmann 4 origins (4),centred,50,4,4,0,-13.988470208731076,0,-15.983486072427581
