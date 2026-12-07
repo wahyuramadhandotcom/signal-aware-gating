@@ -65,12 +65,15 @@ Builder `src/sag/m5.py`, audit `results/stage2/m5_audit.json` (decision D14):
 7 days, log1p target, features as in D14, structural keys Store = series, DayOfWeek,
 Promo = SNAP day of the store's state. Leakage test passed.
 
-### 3.2 Favorita (Kaggle, *Corporación Favorita Grocery Sales Forecasting*) **[OPEN]**
-Planned: daily unit sales aggregated to store x product family, log1p target, history
-features as for M5, planned covariates (promotion share, holidays, public-sector paydays,
-oil price lagged by one day), `transactions` used only lagged. Builder, leakage test,
-series count, split dates and handling of the 2016-04-16 earthquake to be fixed after a
-blind audit, before registration.
+### 3.2 Favorita (Kaggle, *Corporación Favorita Grocery Sales Forecasting*)
+Preparation `tools/s2_10_favorita_prepare.py`, builder `src/sag/favorita.py`, audit
+`results/stage2/favorita_audit.json` (decisions D21, D21a): store x product family,
+daily, 2013-01-08 to 2017-08-15; 1,187 series kept (53 stores, 31 families); 542 series
+with zero sales on more than half of their training days excluded; log1p target;
+Sales_lag1 and Sales_roll7; promotion used only lagged by one day (train.csv records the
+promotion flag only for items that sold); `transactions` not used; previous-day oil price;
+holidays matched to the store; structural keys Store, DayOfWeek, Promo = holiday.
+Leakage test passed.
 
 ### 3.3 Not part of this study
 M5 item-level series (intermittent demand) are left to a separate study (decision D17).
@@ -83,6 +86,11 @@ M5 item-level series (intermittent demand) are left to a separate study (decisio
 - **Rolling origins (RQ3), as exp07 for Rossmann:** four origins k = 0..3 (0 = latest);
   test block 42 days ending 42*k days before the last date; validation block the 84 days
   before it (12 blocks of 7 days); training block everything before (expanding).
+- **Earthquake origin (Favorita, H5):** test block 2016-04-16 to 2016-05-27 (42 days),
+  validation 2016-01-23 to 2016-04-15 (84 days); for the multi-origin gate, three earlier
+  origins stepping back 42 days (test blocks starting 2016-03-05, 2016-01-23, 2015-12-12).
+- Favorita primary split: train to 2016-03-28, validation 2016-03-29 to 2016-12-05
+  (36 blocks; it contains the earthquake), test 2016-12-06 to 2017-08-15.
 - One-step-ahead evaluation throughout (history features use observed values up to t-1).
 
 ## 5. Models
@@ -150,7 +158,7 @@ secondary family. Every hypothesis is reported whatever the outcome.
 | **H2** | On units where the main rule does not use the correction, it reduces the test RMSE change against S1 relative to the scalar gate | paired Wilcoxon signed-rank test on per-unit (RMSE_main - RMSE_scalar) / RMSE_S1, one-sided; also reported: number of units worse than S1 under each rule |
 | **H3** | On units where the main rule uses the correction, its loss against the scalar gate is small | upper limit of the 90% bootstrap interval of the mean per-unit relative RMSE difference (main vs scalar) < 0.5%; per-unit differences > 2% reported; supported only if they occur in < 10% of these units |
 | H4 | The multi-origin gate makes w more stable across origins than the single-block gate | paired Wilcoxon on per-unit SD of w across the four origins, one-sided |
-| H5 | **[OPEN]** Favorita: under the 2016-04-16 earthquake, the single-block gate loses more accuracy than the multi-origin gate | design fixed with the Favorita builder |
+| H5 | Favorita, earthquake origin: the single-block gate has a larger regret than the multi-origin gate | per series on the earthquake test block: paired Wilcoxon signed-rank on regret(single) - regret(multi-origin), one-sided; also for the main rule vs A+B |
 | H6a | With an ETS first stage, the main rule is not worse than ETS alone | number of units worse than ETS alone and mean change; supported if the mean change <= 0.5% |
 | H6b | With an ETS first stage on M5, residual signal remains for some series and the main rule then improves on ETS alone | sign test over units where the rule uses the correction |
 | H7 | The main rule's on/off decisions are more often correct than the scalar gate's | McNemar test on paired decisions, one-sided |
@@ -178,7 +186,7 @@ split).
 
 ## 12. Open items before registration
 
-1. Favorita builder and blind audit; H5 design.
-2. Runtime estimate on data excluded from the confirmatory analysis.
+1. Runtime estimate on data excluded from the confirmatory analysis.
 
-Closed: PharmaSales licence (CC BY-NC 4.0, decision D20).
+Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
+design (D21, D21a).

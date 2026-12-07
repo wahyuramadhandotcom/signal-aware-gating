@@ -1,0 +1,93 @@
+{
+  "n_negative_family_days": 116,
+  "n_series_excluded_zero_share": 542,
+  "n_series_kept": 1187,
+  "n_rows": 1850133,
+  "n_series": 1187,
+  "first_date": "2013-01-08",
+  "last_date": "2017-08-15",
+  "features": [
+    "Store",
+    "store_code",
+    "family_code",
+    "store_type_code",
+    "cluster",
+    "DayOfWeek",
+    "DayOfMonth",
+    "Month",
+    "Payday",
+    "Closed",
+    "Promo",
+    "Promo_lag1",
+    "Oil_lag1",
+    "Sales_lag1",
+    "Sales_roll7"
+  ],
+  "rows_per_series_and_day_unique": true,
+  "missing_values_in_features": 0,
+  "leakage_test": {
+    "date": "2015-03-10",
+    "features_up_to_T_unchanged": true,
+    "target_on_T_changed": true,
+    "history_on_T_plus_1_changed": true,
+    "promo_lag_on_T_plus_1_changed": true,
+    "passed": true
+  },
+  "split": {
+    "train": [
+      "2013-01-08",
+      "2016-03-28",
+      1176
+    ],
+    "validation": [
+      "2016-03-29",
+      "2016-12-05",
+      252
+    ],
+    "test": [
+      "2016-12-06",
+      "2017-08-15",
+      253
+    ],
+    "rows": [
+      1250698,
+      299124,
+      300311
+    ],
+    "validation_7day_blocks": 36
+  },
+  "earthquake_origin": {
+    "validation": [
+      "2016-01-23",
+      "2016-04-15"
+    ],
+    "test": [
+      "2016-04-16",
+      "2016-05-27"
+    ],
+    "earlier_origins_test_starts": [
+      "2016-03-05",
+      "2016-01-23",
+      "2015-12-12"
+    ]
+  },
+  "train_descriptives_summary": {
+    "mean_sales_min_median_max": [
+      0.7757575757575758,
+      104.00495727659575,
+      9185.726841702128
+    ],
+    "cv_min_median_max": [
+      0.16805732987763547,
+      0.581404045206821,
+      4.66124750816874
+    ],
+    "zero_share_median_max": [
+      0.006808510638297872,
+      0.4978723404255319
+    ],
+    "n_families": 31,
+    "n_stores": 53
+  },
+  "runtime_min": 0.42
+}
