@@ -1,0 +1,73 @@
+{
+  "n_rows": 135380,
+  "n_units": 70,
+  "n_dates": 1934,
+  "first_date": "2011-02-05",
+  "last_date": "2016-05-22",
+  "features": [
+    "Store",
+    "store_code",
+    "dept_code",
+    "DayOfWeek",
+    "DayOfMonth",
+    "Month",
+    "Promo",
+    "Price_mean",
+    "N_items_priced",
+    "Sales_lag1",
+    "Sales_roll7",
+    "Event_Cultural",
+    "Event_National",
+    "Event_Religious",
+    "Event_Sporting"
+  ],
+  "rows_per_unit_and_day_unique": true,
+  "missing_values_in_features": 0,
+  "leakage_test": {
+    "day": "d_1500",
+    "date": "2015-03-08",
+    "features_up_to_T_unchanged": true,
+    "target_on_T_changed": true,
+    "history_after_T_changed": true,
+    "passed": true
+  },
+  "split": {
+    "train": [
+      "2011-02-05",
+      "2014-10-19",
+      1353
+    ],
+    "validation": [
+      "2014-10-20",
+      "2015-08-05",
+      290
+    ],
+    "test": [
+      "2015-08-06",
+      "2016-05-22",
+      291
+    ],
+    "rows": [
+      94710,
+      20300,
+      20370
+    ],
+    "validation_7day_blocks": 42,
+    "no_date_split_across_blocks": true
+  },
+  "train_descriptives_summary": {
+    "mean_sales_min_median_max": [
+      9.215077605321508,
+      276.1851441241685,
+      2953.0768662232076
+    ],
+    "cv_min_median_max": [
+      0.20274296649190868,
+      0.3038942379841606,
+      0.8104604790283368
+    ],
+    "zero_share_max": 0.013303769401330377,
+    "units_with_unpriced_weeks": 0
+  },
+  "runtime_min": 0.77
+}
