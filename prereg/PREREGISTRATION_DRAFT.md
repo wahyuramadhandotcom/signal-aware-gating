@@ -100,7 +100,7 @@ test predicted once; seed 42), unchanged AR-LRX code.
 
 | Component | Specification |
 |---|---|
-| First stage S1 | linear; structural (hierarchical group mean over Store x DayOfWeek x Promo); structural-linear; ETS per series (`sag/ets_stage1.py`, five candidate specifications chosen per series on validation, forward-only residuals) |
+| First stage S1 | linear; structural (hierarchical group mean over Store x DayOfWeek x Promo); structural-linear; ETS per series (`sag/ets_panel.py` for M5 and Favorita, `sag/ets_stage1.py` for PharmaSales; five candidate specifications chosen per series on validation; forward-only residuals over five chronological folds common to all series, fold 1 burn-in; decision D23) |
 | Second stage S2 | XGBoost, grid `GRID_XGB_ARLRX` (n_estimators 300/900, max_depth 6/9, learning_rate 0.1/0.2, subsample 0.8, colsample 0.8, max_bin 256); residuals cross-fitted with 5 chronological folds |
 | Gate grid | w in {0, 0.1, ..., 1.0}; predictions clipped at 0 |
 | Reference models | seasonal naive (median over Store x DayOfWeek x Promo), XGBoost alone, LightGBM (`GRID_LIGHTGBM`, `subsample_freq = 1`), ETS alone per series |
@@ -177,8 +177,14 @@ split).
 
 - A series whose validation residual has zero variance is excluded from H1 to H3 and
   counted.
-- ETS fit failure on an early fold: simple exponential smoothing for that fold
-  (counted); on the final fit: the series is excluded from ETS analyses and counted.
+- ETS (decision D23): a series with fewer than 14 training days is excluded from the ETS
+  analyses, one with fewer than 56 gets simple exponential smoothing (SES) only. For the
+  forward-only residuals, rows of a fold with fewer than 14 earlier observations of the
+  series are not used to train stage two; with fewer than 56, SES is used for that fold.
+  Fit failure on a fold: SES for that fold; if SES fails too, the rows are not used. Fit
+  failure on the final fit (train + validation): the series is excluded from the ETS
+  analyses. Every case is counted and reported. Comparisons between first stages use the
+  series and rows common to all first stages.
 - Runs are performed on the reference machine (Windows, Python 3.10.11, packages in
   `requirements.txt`); results are written once; reruns are logged.
 - Any deviation from this document is recorded in a "Deviations" section of the
@@ -201,9 +207,11 @@ files; a batch that stops is resumed, never rerun with changed settings.
 
 ## 13. Open items before registration
 
-1. Complete analysis code (panel ETS first stage, per-series gate decisions, multi-origin
-   gate, inference) written and tested end to end on the pseudo split of the training
-   blocks only, before registration (decision D22).
+1. Complete analysis code written and tested end to end on the pseudo split of the
+   training blocks only, before registration (decision D22). Done: panel ETS first stage
+   (`sag/ets_panel.py`, checks `tools/s2_30_ets_panel_check.py`, pseudo split
+   `tools/s2_31_ets_panel_pseudo.py`; decision D23). To do: per-series gate decisions,
+   multi-origin gate, inference, runners and table assembly.
 
 Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
 design (D21, D21a); runtime estimate (section 12).

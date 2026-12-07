@@ -1,0 +1,82 @@
+{
+  "script": "tools/s2_31_ets_panel_pseudo.py",
+  "note": "pseudo split of the training block only; no accuracy computed",
+  "dataset": "favorita",
+  "stores_subset": null,
+  "n_jobs": 4,
+  "constants": {
+    "MIN_FIT": 14,
+    "MIN_SEASONAL_FIT": 56,
+    "N_FOLDS": 5
+  },
+  "pseudo_rows_train_val_test": [
+    844124,
+    196799,
+    209775
+  ],
+  "pseudo_dates": {
+    "train_end": "2015-04-10",
+    "val_end": "2015-10-03",
+    "test_end": "2016-03-28"
+  },
+  "ets_summary": {
+    "n_series": 1187,
+    "n_ok": 1101,
+    "n_excluded_by_status": {
+      "excluded_short_train": 86
+    },
+    "n_ses_only_short_train": 55,
+    "spec_counts": {
+      "{\"trend\": null, \"damped\": false, \"seasonal\": \"add\"}": 608,
+      "{\"trend\": \"add\", \"damped\": true, \"seasonal\": \"add\"}": 382,
+      "{\"trend\": null, \"damped\": false, \"seasonal\": null}": 74,
+      "{\"trend\": \"add\", \"damped\": false, \"seasonal\": null}": 22,
+      "{\"trend\": \"add\", \"damped\": true, \"seasonal\": null}": 15
+    },
+    "n_val_nonconverged": 12,
+    "n_test_nonconverged": 0,
+    "s2_train_rows": 674988,
+    "s2_trainval_rows": 830800,
+    "val_rows": 193776,
+    "test_rows": 194877,
+    "tr_short_window_folds": 21,
+    "tr_fallback_folds": 0,
+    "tr_late_start_rows": 6010,
+    "tr_failed_rows": 0,
+    "tr_burn_in_rows": 163126,
+    "tv_short_window_folds": 0,
+    "tv_fallback_folds": 0,
+    "tv_late_start_rows": 8379,
+    "tv_failed_rows": 0,
+    "tv_burn_in_rows": 198721
+  },
+  "series_train_days": {
+    "min": 0,
+    "median": 822.0,
+    "max": 823
+  },
+  "all_outputs_finite": {
+    "s1_val": true,
+    "corrections_val": true,
+    "val_pred": true,
+    "s1_test": true,
+    "correction_test": true,
+    "test_pred": true
+  },
+  "n_grid": 8,
+  "runtime_min": {
+    "build": 0.55,
+    "ets": 7.76,
+    "total_trace": 12.39
+  },
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}

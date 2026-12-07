@@ -1,0 +1,46 @@
+{
+  "script": "tools/s2_30_ets_panel_check.py",
+  "constants": {
+    "MIN_FIT": 14,
+    "MIN_SEASONAL_FIT": 56,
+    "N_FOLDS": 5
+  },
+  "A": {
+    "A1_series0_equals_single_series": true,
+    "A2_counts_as_derived": true,
+    "A2_detail": {
+      "series0.tr_burn_in_rows": 70,
+      "series0.tv_burn_in_rows": 85,
+      "series2.tr_late_start_rows": 20,
+      "series2.tr_short_window_folds": 1,
+      "series2.tv_late_start_rows": 50,
+      "series2.tv_short_window_folds": 1,
+      "series3.tr_late_start_rows": 20,
+      "series3.tv_late_start_rows": 95,
+      "series3_status": "ok",
+      "series4_status": "excluded_short_train",
+      "s2_train_rows": 770,
+      "s2_trainval_rows": 935
+    },
+    "A3a_test_perturbation_no_leak": true,
+    "A3b_validation_perturbation_no_leak": true,
+    "A4_parallel_identical": true
+  },
+  "B": {
+    "B_pharma_daily_identical": "16/16",
+    "B_all_identical": true,
+    "B_failed": []
+  },
+  "all_passed": true,
+  "runtime_min": 4.59,
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}

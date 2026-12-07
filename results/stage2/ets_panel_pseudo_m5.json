@@ -1,0 +1,77 @@
+{
+  "script": "tools/s2_31_ets_panel_pseudo.py",
+  "note": "pseudo split of the training block only; no accuracy computed",
+  "dataset": "m5",
+  "stores_subset": null,
+  "n_jobs": 4,
+  "constants": {
+    "MIN_FIT": 14,
+    "MIN_SEASONAL_FIT": 56,
+    "N_FOLDS": 5
+  },
+  "pseudo_rows_train_val_test": [
+    66290,
+    14140,
+    14280
+  ],
+  "pseudo_dates": {
+    "train_end": "2013-09-08",
+    "val_end": "2014-03-29",
+    "test_end": "2014-10-19"
+  },
+  "ets_summary": {
+    "n_series": 70,
+    "n_ok": 70,
+    "n_excluded_by_status": {},
+    "n_ses_only_short_train": 0,
+    "spec_counts": {
+      "{\"trend\": null, \"damped\": false, \"seasonal\": \"add\"}": 36,
+      "{\"trend\": \"add\", \"damped\": true, \"seasonal\": \"add\"}": 34
+    },
+    "n_val_nonconverged": 0,
+    "n_test_nonconverged": 0,
+    "s2_train_rows": 53060,
+    "s2_trainval_rows": 64400,
+    "val_rows": 14140,
+    "test_rows": 14280,
+    "tr_short_window_folds": 0,
+    "tr_fallback_folds": 0,
+    "tr_late_start_rows": 0,
+    "tr_failed_rows": 0,
+    "tr_burn_in_rows": 13230,
+    "tv_short_window_folds": 0,
+    "tv_fallback_folds": 0,
+    "tv_late_start_rows": 0,
+    "tv_failed_rows": 0,
+    "tv_burn_in_rows": 16030
+  },
+  "series_train_days": {
+    "min": 947,
+    "median": 947.0,
+    "max": 947
+  },
+  "all_outputs_finite": {
+    "s1_val": true,
+    "corrections_val": true,
+    "val_pred": true,
+    "s1_test": true,
+    "correction_test": true,
+    "test_pred": true
+  },
+  "n_grid": 8,
+  "runtime_min": {
+    "build": 0.49,
+    "ets": 0.68,
+    "total_trace": 1.28
+  },
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}
