@@ -1,0 +1,183 @@
+# Pre-registration (DRAFT v0, 2026-12-07)
+
+**Status: DRAFT, NOT REGISTERED.** This document becomes the pre-registration only when
+(1) every item marked **[OPEN]** is closed, (2) it is renamed `PREREGISTRATION.md`,
+committed, tagged `prereg-v1`, pushed, and archived on Zenodo, and (3) all of this
+happens before any model is fitted on a confirmation dataset (M5, Favorita).
+No model has been fitted on M5 or Favorita at the time of writing.
+
+**Title (working).** When validation gains mislead: signal-aware gating for residual
+hybrid forecasting across pharmaceutical and retail demand regimes.
+
+**Authors.** Wahyu Ramadhan (Universitas Dian Nuswantoro; Universitas Islam Negeri
+Mataram), Edi Noersasongko, Abdul Syukur, Moch Arief Soeleman (Universitas Dian
+Nuswantoro). Corresponding author: wahyu@uinmataram.ac.id.
+
+**Code.** github.com/wahyuramadhandotcom/signal-aware-gating (this repository);
+AR-LRX code as submodule `external/arlrx` = github.com/wahyuramadhandotcom/arlrx-code,
+tag `v1.0-dissertation-code`.
+
+---
+
+## 1. Background and development evidence
+
+AR-LRX forecasts y = S1(x) + w * S2(x), where S1 is a first stage (linear, structural,
+structural-linear, or ETS), S2 an XGBoost model of the cross-fitted residual, and the gate
+weight w in {0, 0.1, ..., 1} is chosen on validation RMSE. In earlier work the validation
+gain of the correction predicted the test gain on Rossmann (Pearson r = +0.96) but not on
+PharmaSales (r = -0.90), where the residual carries no learnable signal.
+
+A development group (PharmaSales, Rossmann) was used to design a gating rule that uses
+the correction only when residual signal is demonstrably present. All development
+analyses, their outputs and every design decision (D1 to D16, three of them post hoc on
+development data) are in `results/stage1/` and `docs/decision_log.md`. The rule was
+frozen on 2026-12-07 (D8). Summary of the development evidence for the main rule:
+
+| Development set | Main rule | AR-LRX scalar gate |
+|---|---|---|
+| PharmaSales, primary split, 20 distinct configurations | 0 worse than S1 | 5 worse than S1 (worst +4.48%) |
+| PharmaSales, 4 rolling origins, 128 cases | 0 worse than S1; same decision at all origins for 96.9% of configurations | 51 worse (worst +22.17%); 12.5% |
+| Rossmann, primary split (9) and 4 origins (4) | identical to the scalar gate in 13 of 13 cases | |
+| PharmaSales with ETS first stage, 20 distinct | 0 worse than ETS alone | 8 worse (worst +5.92%) |
+
+The confirmation study tests whether these properties hold on data not used to design
+the rule.
+
+## 2. Research questions
+
+- **RQ1.** Does the validation gain of the residual correction predict its test gain, and
+  does that depend on residual signal as measured by the main rule?
+- **RQ2.** Does the signal-aware gate reduce test-set accuracy loss relative to the
+  AR-LRX scalar gate where residuals are noise, without losing accuracy where they are
+  structured?
+- **RQ3.** Does choosing w from several past origins make gate decisions more stable than
+  choosing it from one validation block?
+- **RQ4.** Does the rule keep these properties when the first stage is ETS?
+
+## 3. Data (confirmation group)
+
+Data are not redistributed (competition rules); files are verified against
+`data/manifests/*.sha256`.
+
+### 3.1 M5 (Kaggle, *M5 Forecasting - Accuracy*)
+Builder `src/sag/m5.py`, audit `results/stage2/m5_audit.json` (decision D14):
+70 series (store x department), daily, 2011-02-05 to 2016-05-22 after dropping the first
+7 days, log1p target, features as in D14, structural keys Store = series, DayOfWeek,
+Promo = SNAP day of the store's state. Leakage test passed.
+
+### 3.2 Favorita (Kaggle, *Corporación Favorita Grocery Sales Forecasting*) **[OPEN]**
+Planned: daily unit sales aggregated to store x product family, log1p target, history
+features as for M5, planned covariates (promotion share, holidays, public-sector paydays,
+oil price lagged by one day), `transactions` used only lagged. Builder, leakage test,
+series count, split dates and handling of the 2016-04-16 earthquake to be fixed after a
+blind audit, before registration.
+
+### 3.3 Not part of this study
+M5 item-level series (intermittent demand) are left to a separate study (decision D17).
+
+## 4. Splits and forecast origins
+
+- **Primary split:** chronological 70 / 15 / 15 by date (`protocol.chrono_split_bounds`).
+  M5: train to 2014-10-19, validation 2014-10-20 to 2015-08-05 (290 days, 42 blocks),
+  test 2015-08-06 to 2016-05-22 (291 days).
+- **Rolling origins (RQ3), as exp07 for Rossmann:** four origins k = 0..3 (0 = latest);
+  test block 42 days ending 42*k days before the last date; validation block the 84 days
+  before it (12 blocks of 7 days); training block everything before (expanding).
+- One-step-ahead evaluation throughout (history features use observed values up to t-1).
+
+## 5. Models
+
+Protocol C1 to C8 of AR-LRX (tuning on validation only; refit on train + validation;
+test predicted once; seed 42), unchanged AR-LRX code.
+
+| Component | Specification |
+|---|---|
+| First stage S1 | linear; structural (hierarchical group mean over Store x DayOfWeek x Promo); structural-linear; ETS per series (`sag/ets_stage1.py`, five candidate specifications chosen per series on validation, forward-only residuals) |
+| Second stage S2 | XGBoost, grid `GRID_XGB_ARLRX` (n_estimators 300/900, max_depth 6/9, learning_rate 0.1/0.2, subsample 0.8, colsample 0.8, max_bin 256); residuals cross-fitted with 5 chronological folds |
+| Gate grid | w in {0, 0.1, ..., 1.0}; predictions clipped at 0 |
+| Reference models | seasonal naive (median over Store x DayOfWeek x Promo), XGBoost alone, LightGBM (`GRID_LIGHTGBM`, `subsample_freq = 1`), ETS alone per series |
+
+Augmented variants (S1 as a feature of S2) are reported as secondary.
+
+## 6. Gating rules
+
+All rules use only validation data.
+
+- **Main rule (`sa_main`, frozen).** Let r be the validation residual (y - S1) and c the
+  S2 validation correction of the selected XGBoost configuration. Uncentred residual R2:
+  R2u = 1 - sum((r - c)^2) / sum(r^2). Block bootstrap of R2u, 2,000 replicates, blocks of
+  7 days (panel data: series and 7-day blocks resampled independently), seed 20261207 + unit
+  index. The correction is used, with the validation-selected w*, only if (a) the 10th
+  percentile of the bootstrap distribution of R2u is > 0 and (b) validation contains at
+  least 10 blocks; otherwise w = 0.
+- **Comparators.** AR-LRX scalar gate (w*); ungated (w = 1); binary (w in {0, 1} by
+  validation RMSE); centred-R2 point and lower-bound rules; grid-median rule; uncentred
+  point rule; uncentred 5th-percentile rule; soft gate (w* times the share of bootstrap
+  replicates with R2u > 0).
+- **Multi-origin gate (RQ3).** At origin k, w minimises the mean over origins j = k..3 of
+  RMSE_j(w) / RMSE_j(0) on the validation blocks. **A+B (`main_mo`):** the main rule
+  decides on or off; when on, w is the multi-origin w. Secondary: worst-case and
+  rolling-backtest variants.
+
+## 7. Decision units
+
+- **Primary: per series.** The panel S2 is trained once per configuration; each series i
+  receives its own gate decision from its own validation block (w*_i and the main rule
+  computed on series i). M5: 70 decisions per first stage and origin.
+- **Secondary: panel level** (one decision per configuration, as in AR-LRX).
+- Note: segment-level gates selected by cross-validation failed in AR-LRX (exp05d) under
+  distribution shift between blocks; the main rule is expected to limit that harm. This is
+  part of what is tested.
+
+## 8. Outcomes
+
+Per unit (series x first stage x origin):
+- test RMSE on the original scale, change against S1 alone in %;
+- regret: RMSE of the rule minus the RMSE of the best w on the test grid, in %;
+- decision correctness: use of the correction (w > 0) agrees with whether w* beats w = 0
+  on the test block;
+- pooled: geometric mean of per-unit RMSE ratios; RMSSE (RMSE scaled by the in-sample
+  one-step naive RMSE of the training block) for pooling across series.
+
+## 9. Hypotheses and tests
+
+Primary hypotheses: H2 and H3. All others secondary. Benjamini-Hochberg over the
+secondary family. Every hypothesis is reported whatever the outcome.
+
+| ID | Hypothesis | Test (alpha = 0.05) |
+|---|---|---|
+| H1 | Validation gain predicts test gain among units where the main rule uses the correction, and not among units where it does not | Spearman rho per group; supported if rho_on > 0 (one-sided) and rho_on - rho_off > 0 with a 95% bootstrap interval over units excluding 0 |
+| **H2** | On units where the main rule does not use the correction, it reduces the test RMSE change against S1 relative to the scalar gate | paired Wilcoxon signed-rank test on per-unit (RMSE_main - RMSE_scalar) / RMSE_S1, one-sided; also reported: number of units worse than S1 under each rule |
+| **H3** | On units where the main rule uses the correction, its loss against the scalar gate is small | upper limit of the 90% bootstrap interval of the mean per-unit relative RMSE difference (main vs scalar) < 0.5%; per-unit differences > 2% reported; supported only if they occur in < 10% of these units |
+| H4 | The multi-origin gate makes w more stable across origins than the single-block gate | paired Wilcoxon on per-unit SD of w across the four origins, one-sided |
+| H5 | **[OPEN]** Favorita: under the 2016-04-16 earthquake, the single-block gate loses more accuracy than the multi-origin gate | design fixed with the Favorita builder |
+| H6a | With an ETS first stage, the main rule is not worse than ETS alone | number of units worse than ETS alone and mean change; supported if the mean change <= 0.5% |
+| H6b | With an ETS first stage on M5, residual signal remains for some series and the main rule then improves on ETS alone | sign test over units where the rule uses the correction |
+| H7 | The main rule's on/off decisions are more often correct than the scalar gate's | McNemar test on paired decisions, one-sided |
+
+Inference on forecast accuracy (reported with every comparison): Diebold-Mariano with
+HLN correction per series; for panels, loss differences averaged per date with
+Newey-West variance; two-dimensional bootstrap (series x 7-day blocks, 2,000 replicates).
+
+## 10. Sensitivity analyses (pre-specified)
+
+Main-rule percentile 5 and 20; minimum blocks 8 and 12; block length 14 days; centred R2
+instead of uncentred; 1,000 and 5,000 bootstrap replicates; seeds 1 to 4 for S2 (primary
+split).
+
+## 11. Exclusions, failures and deviations
+
+- A series whose validation residual has zero variance is excluded from H1 to H3 and
+  counted.
+- ETS fit failure on an early fold: simple exponential smoothing for that fold
+  (counted); on the final fit: the series is excluded from ETS analyses and counted.
+- Runs are performed on the reference machine (Windows, Python 3.10.11, packages in
+  `requirements.txt`); results are written once; reruns are logged.
+- Any deviation from this document is recorded in a "Deviations" section of the
+  results report with its reason; none is applied silently.
+
+## 12. Open items before registration
+
+1. Favorita builder and blind audit; H5 design.
+2. PharmaSales licence (development data) recorded.
+3. Runtime estimate on data excluded from the confirmatory analysis.
