@@ -1,0 +1,392 @@
+{
+  "script": "tools/s2_41_series_gate_pseudo.py",
+  "note": "pseudo split of the training block only; no accuracy computed, printed or saved",
+  "dataset": "favorita",
+  "stores_subset": null,
+  "pseudo_rows_train_val_test": [
+    844124,
+    196799,
+    209775
+  ],
+  "n_series_panel": 1187,
+  "n_series_naive_scale_undefined": 12,
+  "naive_scale_positive_where_defined": true,
+  "first_stages": {
+    "linear": {
+      "n_series": 1160,
+      "n_zero_var_residual": 0,
+      "excluded_series": {
+        "no_validation_rows": 27,
+        "no_test_rows": 0
+      },
+      "excluded_series_ids": {
+        "no_validation_rows": [
+          676,
+          678,
+          679,
+          680,
+          681,
+          682,
+          683,
+          684,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          691,
+          693,
+          696,
+          697,
+          698,
+          699,
+          700,
+          701,
+          702,
+          703,
+          704,
+          705,
+          707
+        ],
+        "no_test_rows": []
+      },
+      "n_blocks_min_median_max": [
+        7,
+        26.0,
+        26
+      ],
+      "n_series_below_min_blocks": 29,
+      "n_correction_used_by_rule": {
+        "scalar": 1157,
+        "panel_scalar": 1160,
+        "ungated": 1160,
+        "binary": 1070,
+        "sa_point": 1028,
+        "sa_lb": 687,
+        "sa_grid": 963,
+        "sa_uncent": 1078,
+        "sa_unc_lb": 821,
+        "sa_main": 898,
+        "sens_p5": 819,
+        "sens_p20": 967,
+        "sens_b8": 898,
+        "sens_b12": 882,
+        "sens_blk14": 903,
+        "sens_centred": 791,
+        "sens_boot1000": 900,
+        "sens_boot5000": 898
+      },
+      "panel_level_correction_used_by_rule": {
+        "scalar": true,
+        "panel_scalar": true,
+        "ungated": true,
+        "binary": true,
+        "sa_point": true,
+        "sa_lb": true,
+        "sa_grid": true,
+        "sa_uncent": true,
+        "sa_unc_lb": true,
+        "sa_main": true,
+        "sens_p5": true,
+        "sens_p20": true,
+        "sens_b8": true,
+        "sens_b12": true,
+        "sens_blk14": true,
+        "sens_centred": true,
+        "sens_boot1000": true,
+        "sens_boot5000": true
+      },
+      "series_table": {
+        "n_columns": 202,
+        "non_finite_columns": [],
+        "all_finite": true
+      },
+      "panel_level_all_finite": true,
+      "runtime_min": {
+        "trace": 5.76,
+        "decisions": 0.39
+      }
+    },
+    "structural": {
+      "n_series": 1160,
+      "n_zero_var_residual": 0,
+      "excluded_series": {
+        "no_validation_rows": 27,
+        "no_test_rows": 0
+      },
+      "excluded_series_ids": {
+        "no_validation_rows": [
+          676,
+          678,
+          679,
+          680,
+          681,
+          682,
+          683,
+          684,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          691,
+          693,
+          696,
+          697,
+          698,
+          699,
+          700,
+          701,
+          702,
+          703,
+          704,
+          705,
+          707
+        ],
+        "no_test_rows": []
+      },
+      "n_blocks_min_median_max": [
+        7,
+        26.0,
+        26
+      ],
+      "n_series_below_min_blocks": 29,
+      "n_correction_used_by_rule": {
+        "scalar": 998,
+        "panel_scalar": 1160,
+        "ungated": 1160,
+        "binary": 697,
+        "sa_point": 217,
+        "sa_lb": 89,
+        "sa_grid": 148,
+        "sa_uncent": 693,
+        "sa_unc_lb": 544,
+        "sa_main": 557,
+        "sens_p5": 530,
+        "sens_p20": 590,
+        "sens_b8": 557,
+        "sens_b12": 533,
+        "sens_blk14": 555,
+        "sens_centred": 111,
+        "sens_boot1000": 557,
+        "sens_boot5000": 557
+      },
+      "panel_level_correction_used_by_rule": {
+        "scalar": true,
+        "panel_scalar": true,
+        "ungated": true,
+        "binary": true,
+        "sa_point": true,
+        "sa_lb": true,
+        "sa_grid": true,
+        "sa_uncent": true,
+        "sa_unc_lb": true,
+        "sa_main": true,
+        "sens_p5": true,
+        "sens_p20": true,
+        "sens_b8": true,
+        "sens_b12": true,
+        "sens_blk14": true,
+        "sens_centred": true,
+        "sens_boot1000": true,
+        "sens_boot5000": true
+      },
+      "series_table": {
+        "n_columns": 202,
+        "non_finite_columns": [],
+        "all_finite": true
+      },
+      "panel_level_all_finite": true,
+      "runtime_min": {
+        "trace": 5.03,
+        "decisions": 0.37
+      }
+    },
+    "struct_linear": {
+      "n_series": 1160,
+      "n_zero_var_residual": 0,
+      "excluded_series": {
+        "no_validation_rows": 27,
+        "no_test_rows": 0
+      },
+      "excluded_series_ids": {
+        "no_validation_rows": [
+          676,
+          678,
+          679,
+          680,
+          681,
+          682,
+          683,
+          684,
+          685,
+          686,
+          687,
+          688,
+          689,
+          690,
+          691,
+          693,
+          696,
+          697,
+          698,
+          699,
+          700,
+          701,
+          702,
+          703,
+          704,
+          705,
+          707
+        ],
+        "no_test_rows": []
+      },
+      "n_blocks_min_median_max": [
+        7,
+        26.0,
+        26
+      ],
+      "n_series_below_min_blocks": 29,
+      "n_correction_used_by_rule": {
+        "scalar": 1026,
+        "panel_scalar": 1160,
+        "ungated": 1160,
+        "binary": 802,
+        "sa_point": 245,
+        "sa_lb": 107,
+        "sa_grid": 247,
+        "sa_uncent": 802,
+        "sa_unc_lb": 655,
+        "sa_main": 674,
+        "sens_p5": 646,
+        "sens_p20": 705,
+        "sens_b8": 674,
+        "sens_b12": 650,
+        "sens_blk14": 662,
+        "sens_centred": 130,
+        "sens_boot1000": 674,
+        "sens_boot5000": 675
+      },
+      "panel_level_correction_used_by_rule": {
+        "scalar": true,
+        "panel_scalar": true,
+        "ungated": true,
+        "binary": true,
+        "sa_point": true,
+        "sa_lb": true,
+        "sa_grid": true,
+        "sa_uncent": true,
+        "sa_unc_lb": true,
+        "sa_main": true,
+        "sens_p5": true,
+        "sens_p20": true,
+        "sens_b8": true,
+        "sens_b12": true,
+        "sens_blk14": true,
+        "sens_centred": true,
+        "sens_boot1000": true,
+        "sens_boot5000": true
+      },
+      "series_table": {
+        "n_columns": 202,
+        "non_finite_columns": [],
+        "all_finite": true
+      },
+      "panel_level_all_finite": true,
+      "runtime_min": {
+        "trace": 5.04,
+        "decisions": 0.37
+      }
+    },
+    "ets": {
+      "n_series": 1101,
+      "n_zero_var_residual": 0,
+      "excluded_series": {
+        "no_validation_rows": 0,
+        "no_test_rows": 0
+      },
+      "excluded_series_ids": {
+        "no_validation_rows": [],
+        "no_test_rows": []
+      },
+      "n_blocks_min_median_max": [
+        26,
+        26.0,
+        26
+      ],
+      "n_series_below_min_blocks": 0,
+      "n_correction_used_by_rule": {
+        "scalar": 952,
+        "panel_scalar": 1101,
+        "ungated": 1101,
+        "binary": 317,
+        "sa_point": 263,
+        "sa_lb": 46,
+        "sa_grid": 143,
+        "sa_uncent": 295,
+        "sa_unc_lb": 59,
+        "sa_main": 85,
+        "sens_p5": 59,
+        "sens_p20": 139,
+        "sens_b8": 85,
+        "sens_b12": 85,
+        "sens_blk14": 89,
+        "sens_centred": 70,
+        "sens_boot1000": 86,
+        "sens_boot5000": 86
+      },
+      "panel_level_correction_used_by_rule": {
+        "scalar": true,
+        "panel_scalar": true,
+        "ungated": true,
+        "binary": false,
+        "sa_point": false,
+        "sa_lb": false,
+        "sa_grid": false,
+        "sa_uncent": false,
+        "sa_unc_lb": false,
+        "sa_main": false,
+        "sens_p5": false,
+        "sens_p20": false,
+        "sens_b8": false,
+        "sens_b12": false,
+        "sens_blk14": false,
+        "sens_centred": false,
+        "sens_boot1000": false,
+        "sens_boot5000": false
+      },
+      "series_table": {
+        "n_columns": 202,
+        "non_finite_columns": [],
+        "all_finite": true
+      },
+      "panel_level_all_finite": true,
+      "runtime_min": {
+        "trace": 11.6,
+        "decisions": 0.37
+      }
+    }
+  },
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  },
+  "first_stages_run": [
+    "linear",
+    "structural",
+    "struct_linear",
+    "ets"
+  ],
+  "n_common_series": 1101,
+  "series_only_in_some_first_stages": 59,
+  "all_finite": true,
+  "runtime_min_total": 29.51
+}

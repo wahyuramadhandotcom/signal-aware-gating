@@ -113,12 +113,16 @@ All rules use only validation data.
 
 - **Main rule (`sa_main`, frozen).** Let r be the validation residual (y - S1) and c the
   S2 validation correction of the selected XGBoost configuration. Uncentred residual R2:
-  R2u = 1 - sum((r - c)^2) / sum(r^2). Block bootstrap of R2u, 2,000 replicates, blocks of
-  7 days (panel data: series and 7-day blocks resampled independently), seed 20261207 + unit
-  index. The correction is used, with the validation-selected w*, only if (a) the 10th
-  percentile of the bootstrap distribution of R2u is > 0 and (b) validation contains at
-  least 10 blocks; otherwise w = 0.
-- **Comparators.** AR-LRX scalar gate (w*); ungated (w = 1); binary (w in {0, 1} by
+  R2u = 1 - sum((r - c)^2) / sum(r^2). Block bootstrap of R2u, 2,000 replicates; blocks are
+  calendar blocks of 7 days counted from the first validation day of the panel, common to
+  all series (panel level: series and 7-day blocks resampled independently); seed
+  20261207 + the integer series code of the builder (`Store`), so a series keeps its seed
+  under every first stage. The correction is used, with the validation-selected w*, only if
+  (a) the 10th percentile of the bootstrap distribution of R2u is > 0 and (b) the
+  validation rows fall in at least 10 blocks of 7 days; otherwise w = 0. Code:
+  `src/sag/series_gate.py` (decision D24).
+- **Comparators.** AR-LRX scalar gate (w*; at series level w*_i, see section 7; the
+  panel's own w* is also reported); ungated (w = 1); binary (w in {0, 1} by
   validation RMSE); centred-R2 point and lower-bound rules; grid-median rule; uncentred
   point rule; uncentred 5th-percentile rule; soft gate (w* times the share of bootstrap
   replicates with R2u > 0).
@@ -131,7 +135,11 @@ All rules use only validation data.
 
 - **Primary: per series.** The panel S2 is trained once per configuration; each series i
   receives its own gate decision from its own validation block (w*_i and the main rule
-  computed on series i). M5: 70 decisions per first stage and origin.
+  computed on series i). The correction of series i is the validation correction of the
+  S2 configuration selected on the whole panel; w*_i minimises the validation RMSE of
+  series i over the gate grid (first value wins ties). The scalar-gate comparator of H2,
+  H3 and H7 is w*_i, so that it differs from the main rule only in the decision to use
+  the correction. M5: 70 decisions per first stage and origin.
 - **Secondary: panel level** (one decision per configuration, as in AR-LRX).
 - Note: segment-level gates selected by cross-validation failed in AR-LRX (exp05d) under
   distribution shift between blocks; the main rule is expected to limit that harm. This is
@@ -145,7 +153,10 @@ Per unit (series x first stage x origin):
 - decision correctness: use of the correction (w > 0) agrees with whether w* beats w = 0
   on the test block;
 - pooled: geometric mean of per-unit RMSE ratios; RMSSE (RMSE scaled by the in-sample
-  one-step naive RMSE of the training block) for pooling across series.
+  one-step naive RMSE of the training block, original scale, differences between
+  consecutive days only) for pooling across series. A series whose training block is
+  constant has a zero naive RMSE; its RMSSE is undefined and it is left out of RMSSE
+  pooling only, and counted.
 
 ## 9. Hypotheses and tests
 
@@ -171,12 +182,20 @@ Newey-West variance; two-dimensional bootstrap (series x 7-day blocks, 2,000 rep
 
 Main-rule percentile 5 and 20; minimum blocks 8 and 12; block length 14 days; centred R2
 instead of uncentred; 1,000 and 5,000 bootstrap replicates; seeds 1 to 4 for S2 (primary
-split).
+split). In every variant the minimum number of blocks is counted in blocks of 7 days (the
+14-day variant changes only the bootstrap blocks).
 
 ## 11. Exclusions, failures and deviations
 
-- A series whose validation residual has zero variance is excluded from H1 to H3 and
-  counted.
+- A series whose validation residual has zero variance (floating-point zero: SD at most
+  1e-12 times the mean absolute residual) is excluded from H1 to H3 and counted. Its
+  centred R2 is undefined (centred rules do not use the correction); its uncentred R2 and
+  decisions are kept and reported.
+- A series with no validation rows in a split (a store that opens during the test block)
+  cannot receive a per-series decision, and a series with no test rows has no outcome:
+  both are excluded from the per-series analyses of that split and counted; the
+  panel-level analysis keeps all rows (decision D24). This does not occur in the primary
+  split of M5 or Favorita.
 - ETS (decision D23): a series with fewer than 14 training days is excluded from the ETS
   analyses, one with fewer than 56 gets simple exponential smoothing (SES) only. For the
   forward-only residuals, rows of a fold with fewer than 14 earlier observations of the
@@ -210,8 +229,10 @@ files; a batch that stops is resumed, never rerun with changed settings.
 1. Complete analysis code written and tested end to end on the pseudo split of the
    training blocks only, before registration (decision D22). Done: panel ETS first stage
    (`sag/ets_panel.py`, checks `tools/s2_30_ets_panel_check.py`, pseudo split
-   `tools/s2_31_ets_panel_pseudo.py`; decision D23). To do: per-series gate decisions,
-   multi-origin gate, inference, runners and table assembly.
+   `tools/s2_31_ets_panel_pseudo.py`; decision D23); per-series and panel-level gate
+   decisions (`sag/series_gate.py`, checks `tools/s2_40_series_gate_check.py`, pseudo
+   split `tools/s2_41_series_gate_pseudo.py`; decision D24). To do: multi-origin gate,
+   inference, runners and table assembly.
 
 Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
 design (D21, D21a); runtime estimate (section 12).

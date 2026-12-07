@@ -1,0 +1,74 @@
+{
+  "A_pharma_single_series_identity": {
+    "n_units": 32,
+    "n_mismatches": 0,
+    "first_mismatches": [],
+    "passed": true
+  },
+  "B_rossmann_panel_identity": {
+    "n_units": 9,
+    "n_mismatches": 0,
+    "first_mismatches": [],
+    "passed": true
+  },
+  "C_synthetic": {
+    "C1_series_alone_equals_panel": true,
+    "C2_row_order_invariant": true,
+    "C3_test_values_change_no_decision": true,
+    "C3_test_values_change_no_other_series": true,
+    "C3_changed_series_outcomes_differ": true,
+    "C4_val_values_change_no_other_series": true,
+    "C5_hand_computation": true,
+    "C5_detail": {
+      "w_star": true,
+      "n_blocks": true,
+      "R2u_p10": true,
+      "R2u": true,
+      "sa_main_w": true,
+      "test_rmse_s1_orig": true,
+      "test_rmse_best_orig": true,
+      "sa_main_chg_vs_s1_pct_orig": true,
+      "sa_main_regret_pct_orig": true,
+      "sa_main_correct_orig": true
+    },
+    "C6_expected_decisions": true,
+    "C6_detail": {
+      "strong_signal_main_on(3)": true,
+      "noise_main_off(7)": true,
+      "late_series_has_9_blocks(20)": true,
+      "late_series_main_off_by_blocks(20)": true,
+      "late_series_on_with_8_blocks(20)": true,
+      "zero_variance_flagged(25)": true,
+      "zero_variance_centred_R2_undefined(25)": true,
+      "zero_variance_centred_rules_off(25)": true,
+      "zero_variance_uncentred_defined(25)": true,
+      "nonconstant_not_flagged": true
+    },
+    "C7_naive_scale_by_hand": true,
+    "C8_common_series": true,
+    "C9_panel_decision": true,
+    "C10_rule_summary_counts": true,
+    "C11_test_only_series_excluded": true,
+    "passed": true
+  },
+  "D_runtime_rossmann_V3_struct_linear": {
+    "note": "development data; runtime and shape only, no accuracy printed",
+    "n_series": 1115,
+    "n_columns": 201,
+    "n_blocks_min_max": [
+      8,
+      20
+    ],
+    "all_numeric_finite_except_documented_nan": true,
+    "runtime_min": 0.27,
+    "passed": true
+  },
+  "all_passed": true,
+  "runtime_min": 0.51,
+  "environment": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "platform": "win32"
+  }
+}
