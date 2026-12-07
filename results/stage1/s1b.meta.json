@@ -1,0 +1,14 @@
+{
+  "script": "tools/s1b_dev_analysis.py",
+  "n_units": 41,
+  "n_boot": 2000,
+  "seed": 20261207,
+  "runtime_min": 0.08,
+  "numpy": "2.2.6",
+  "inputs": [
+    "s1a_trace_pharma.npz",
+    "s1a_trace_rossmann_V1.npz",
+    "s1a_trace_rossmann_V2.npz",
+    "s1a_trace_rossmann_V3.npz"
+  ]
+}
