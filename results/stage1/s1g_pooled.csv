@@ -1,0 +1,4 @@
+granularity,n_distinct,ets_vs_lin_s1_pct,arlrx_ets_main_vs_ets_pct,arlrx_ets_scalar_vs_ets_pct,arlrx_ets_main_vs_arlrx_lin_scalar_pct,n_ets_resid_r2_pos,median_ets_resid_r2,n_main_rule_uses_correction
+both,20,-2.4288647546257036,0.0,0.4073667558912364,-2.702780022593154,0,-0.0697223395874268,0
+daily,10,-4.510337369495698,0.0,0.08807120669811486,-4.68155676605122,0,-0.021034609788690317,0
+weekly,10,-0.30202044058845745,0.0,0.7276809044689303,-0.6829245826351915,0,-0.4452383598008206,0
