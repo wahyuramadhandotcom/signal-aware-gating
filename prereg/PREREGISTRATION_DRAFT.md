@@ -179,5 +179,6 @@ split).
 ## 12. Open items before registration
 
 1. Favorita builder and blind audit; H5 design.
-2. PharmaSales licence (development data) recorded.
-3. Runtime estimate on data excluded from the confirmatory analysis.
+2. Runtime estimate on data excluded from the confirmatory analysis.
+
+Closed: PharmaSales licence (CC BY-NC 4.0, decision D20).
