@@ -22,6 +22,8 @@ Gating rules (w used on the test block):
   sa_grid     w* if the median R2res over the grid > 0, else 0           (K10)
   sa_uncent   w* if the uncentred R2res > 0, else 0                       (K10)
   sa_unc_lb   w* if the 5th bootstrap percentile of the uncentred R2res > 0, else 0
+  *_b10       the same lower-bound rule, but only when validation holds at least MIN_BLOCKS
+              (= 10) bootstrap time blocks; otherwise 0 (too little evidence)
   soft        w* x share of bootstrap replicates with R2res > 0          (K5)
 
 Outputs (results/stage1/): s1b_units.csv, s1b_rules.csv, s1b_correlations.csv, s1b.meta.json
@@ -44,8 +46,10 @@ from sag.paths import RESULTS  # noqa: E402
 N_BOOT = 2000
 SEED = 20261207
 STAGE = RESULTS / "stage1"
-RULES = ["scalar", "ungated", "binary", "sa_point", "sa_lb", "sa_grid", "sa_uncent", "sa_unc_lb", "soft"]
-ONOFF = ["scalar", "ungated", "binary", "sa_point", "sa_lb", "sa_grid", "sa_uncent", "sa_unc_lb"]
+MIN_BLOCKS = 10
+RULES = ["scalar", "ungated", "binary", "sa_point", "sa_lb", "sa_grid", "sa_uncent", "sa_unc_lb",
+         "sa_lb_b10", "sa_unc_lb_b10", "soft"]
+ONOFF = [r for r in RULES if r != "soft"]
 
 
 def rmse(y, p):
@@ -89,6 +93,12 @@ def analyse(u, rng):
     r2 = r2res(r, c)
     assert abs(r2 - u["resid_r2"][g]) < 1e-12
     lb, share = float(np.percentile(boot, 5)), float(np.mean(boot > 0))
+    if u["panel"] is None:
+        n_blocks = int(np.ceil(len(r) / u["block"]))
+    else:
+        day = u["panel"][1]
+        n_blocks = int(np.unique((day - day.min()) // u["block"]).size)
+    enough = n_blocks >= MIN_BLOCKS
     r2_grid = float(np.median(u["resid_r2"]))
     r2_unc = r2res_uncentred(r, c)
     lb_u = float(np.percentile(boot_u, 5))
@@ -100,13 +110,15 @@ def analyse(u, rng):
          "sa_point": ws if r2 > 0 else 0.0, "sa_lb": ws if lb > 0 else 0.0,
          "sa_grid": ws if r2_grid > 0 else 0.0, "sa_uncent": ws if r2_unc > 0 else 0.0,
          "sa_unc_lb": ws if lb_u > 0 else 0.0,
+         "sa_lb_b10": ws if (lb > 0 and enough) else 0.0,
+         "sa_unc_lb_b10": ws if (lb_u > 0 and enough) else 0.0,
          "soft": ws * share}
     y, s1, ct = u["y_test"], u["s1_test"], u["correction_test"]
     scales = {"model": (lambda a: a)}
     if u["log"]:
         scales["orig"] = np.expm1
     row = {"dataset": u["dataset"], "unit": u["unit"], "group": u["group"], "n_val": len(r),
-           "n_test": len(y), "w_star": ws, "R2res": r2, "R2res_lb5": lb, "R2res_p95": float(np.percentile(boot, 95)),
+           "n_test": len(y), "n_blocks": n_blocks, "w_star": ws, "R2res": r2, "R2res_lb5": lb, "R2res_p95": float(np.percentile(boot, 95)),
            "R2res_share_pos": share, "R2res_grid_median": r2_grid, "R2res_uncentred": r2_unc,
            "R2res_uncentred_lb5": lb_u,
            "val_gain_pct": (vr[j0] - vr[jb]) / vr[j0] * 100}

@@ -1,0 +1,9 @@
+{
+  "script": "tools/s1c_origin_analysis.py",
+  "quick": false,
+  "n_rows": 128,
+  "n_boot": 2000,
+  "seed_base": 20262207,
+  "runtime_min": 0.02,
+  "numpy": "2.2.6"
+}

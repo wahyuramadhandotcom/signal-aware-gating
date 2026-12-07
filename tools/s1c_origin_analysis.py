@@ -46,45 +46,65 @@ def load(name):
         yield u
 
 
+def load_rossmann(name):
+    path = STAGE / f"{name}.npz"
+    if not path.exists():
+        return
+    z = np.load(path)
+    for k in range(4):
+        g = f"origin{k}"
+        u = {a: z[f"{g}|{a}"] for a in ("y_val", "s1_val", "residual_val", "corrections_val",
+                                        "resid_r2", "val_rmse", "y_test", "s1_test",
+                                        "correction_test", "test_pred")}
+        u.update(dataset="Rossmann", unit="V3|struct_linear", group=g, granularity="daily",
+                 g_best=int(z[f"{g}|g_best"]), w_best=float(z[f"{g}|w_best"]),
+                 gate_grid=z["gate_grid"], block=7, panel=(z[f"{g}|val_store"], z[f"{g}|val_day"]),
+                 log=True)
+        yield u
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     args = ap.parse_args()
     sfx = "_quick" if args.quick else ""
     t0 = time.time()
-    units = list(load(f"s1c_trace_pharma_origins{sfx}"))
+    units = list(load(f"s1c_trace_pharma_origins{sfx}")) + list(load_rossmann(f"s1c_trace_rossmann_origins{sfx}"))
     rows = [S1B.analyse(u, np.random.default_rng(S1B.SEED + 1000 + i)) for i, u in enumerate(units)]
     df = pd.DataFrame(rows).rename(columns={"group": "origin"})
     df.to_csv(STAGE / f"s1c_units{sfx}.csv", index=False)
 
     per = []
-    for origin, g in df.groupby("origin"):
+    for (ds, origin), g in df.groupby(["dataset", "origin"]):
+        x = "_orig" if ds == "Rossmann" else ""
         for rule in S1B.RULES:
-            chg = g[f"{rule}_chg_vs_s1_pct"]
-            per.append({"origin": origin, "rule": rule, "n": len(g),
+            chg = g[f"{rule}_chg_vs_s1_pct{x}"]
+            per.append({"dataset": ds, "origin": origin, "rule": rule, "n": len(g),
                         "n_correction_used": int((g[f"{rule}_w"] > 0).sum()),
                         "mean_chg_vs_s1_pct": chg.mean(), "worst_chg_vs_s1_pct": chg.max(),
                         "n_worse_than_s1": int((chg > 1e-12).sum()),
-                        "mean_regret_pct": g[f"{rule}_regret_pct"].mean(),
-                        "decision_accuracy": g[f"{rule}_correct"].mean() if rule in S1B.ONOFF else np.nan})
+                        "mean_regret_pct": g[f"{rule}_regret_pct{x}"].mean(),
+                        "decision_accuracy": g[f"{rule}_correct{x}"].mean() if rule in S1B.ONOFF else np.nan})
     per = pd.DataFrame(per)
     per.to_csv(STAGE / f"s1c_rules_by_origin{sfx}.csv", index=False)
 
     stab = []
-    order = sorted(df.origin.unique())
-    for rule in S1B.RULES:
-        use = (df.pivot(index="unit", columns="origin", values=f"{rule}_w")[order] > 0).astype(int)
+    for ds, dd in df.groupby("dataset"):
+      x = "_orig" if ds == "Rossmann" else ""
+      order = sorted(dd.origin.unique())
+      for rule in S1B.RULES:
+        use = (dd.pivot(index="unit", columns="origin", values=f"{rule}_w")[order] > 0).astype(int)
         flips = (use.diff(axis=1).iloc[:, 1:] != 0).sum(axis=1)
         allsame = use.nunique(axis=1) == 1
-        chg = df.pivot(index="unit", columns="origin", values=f"{rule}_chg_vs_s1_pct")[order]
-        stab.append({"rule": rule, "n_units": len(use),
+        chg = dd.pivot(index="unit", columns="origin", values=f"{rule}_chg_vs_s1_pct{x}")[order]
+        stab.append({"dataset": ds, "rule": rule, "n_units": len(use),
                      "n_used_per_origin": "/".join(str(int(use[o].sum())) for o in order),
                      "share_same_decision_all_origins": float(allsame.mean()),
                      "mean_decision_changes": float(flips.mean()),
                      "pooled_mean_chg_vs_s1_pct": float(chg.values.mean()),
                      "pooled_worst_chg_vs_s1_pct": float(chg.values.max()),
                      "pooled_n_worse_than_s1": int((chg.values > 1e-12).sum()),
-                     "pooled_mean_regret_pct": float(df[f"{rule}_regret_pct"].mean())})
+                     "pooled_mean_regret_pct": float(dd[f"{rule}_regret_pct{x}"].mean())})
     stab = pd.DataFrame(stab)
     stab.to_csv(STAGE / f"s1c_stability{sfx}.csv", index=False)
     meta = {"script": "tools/s1c_origin_analysis.py", "quick": args.quick, "n_rows": len(df),
