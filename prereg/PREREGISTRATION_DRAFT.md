@@ -184,9 +184,26 @@ split).
 - Any deviation from this document is recorded in a "Deviations" section of the
   results report with its reason; none is applied silently.
 
-## 12. Open items before registration
+## 12. Compute budget
 
-1. Runtime estimate on data excluded from the confirmatory analysis.
+From the runtime pilot on training blocks only (`results/stage2/runtime_pilot.json`,
+reference machine): one AR-LRX run (full grid) takes about 1.0 min on M5 and 7.9 min on
+Favorita; ETS specification selection takes about 0.5 s per series (0.6 min for M5,
+10 min for Favorita). Estimated wall time, run in batches of at most a few hours:
+
+| Dataset | Splits | Per split | Total |
+|---|---|---|---|
+| M5 | primary + 4 origins (5) | 3 AR-LRX first stages + ETS hybrid + XGBoost + LightGBM, about 8 min | about 40 min, plus about 25 min for seeds 1 to 4 |
+| Favorita | primary + 4 origins + earthquake origin + 3 earlier origins (9) | about 80 min (ETS hybrid about 40 min) | about 12 h, plus about 4 h for seeds 1 to 4 |
+
+About 17 h in total (planning margin 50%). Every batch writes its own log and result
+files; a batch that stops is resumed, never rerun with changed settings.
+
+## 13. Open items before registration
+
+1. Complete analysis code (panel ETS first stage, per-series gate decisions, multi-origin
+   gate, inference) written and tested end to end on the pseudo split of the training
+   blocks only, before registration (decision D22).
 
 Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
-design (D21, D21a).
+design (D21, D21a); runtime estimate (section 12).
