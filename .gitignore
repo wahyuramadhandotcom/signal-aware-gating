@@ -1,0 +1,22 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Development data copied from the AR-LRX repository (not redistributed here).
+# Its content is fixed by data/dev/arlrx_results.sha256, which IS tracked.
+data/dev/arlrx_results/
+
+# Raw public datasets (M5, Favorita) are downloaded by scripts, not committed.
+data/raw/
+
+# Quick smoke-test outputs and large prediction arrays
+results/_quick*/
+results/**/*.npz
+
+# Editors and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

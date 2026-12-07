@@ -1,0 +1,8 @@
+# Same versions as the AR-LRX reference machine (external/arlrx/REPRODUCE.md, section 7).
+# Python 3.10.11, Windows, CPU only.
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+xgboost==3.2.0
+lightgbm==4.7.0
+statsmodels==0.14.6

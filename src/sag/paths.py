@@ -1,0 +1,18 @@
+"""Fixed locations used by every script in this repository."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ARLRX = ROOT / "external" / "arlrx"                 # pinned submodule, tag v1.0-dissertation
+DEV_RESULTS = ROOT / "data" / "dev" / "arlrx_results"
+DEV_MANIFEST = ROOT / "data" / "dev" / "arlrx_results.sha256"
+RESULTS = ROOT / "results"
+
+
+def use_arlrx() -> None:
+    """Make `from src.experiments import arlrx, protocol` import the pinned AR-LRX code."""
+    p = str(ARLRX)
+    if p not in sys.path:
+        sys.path.insert(0, p)
