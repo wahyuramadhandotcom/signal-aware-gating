@@ -1,0 +1,33 @@
+{
+  "script": "tools/s1a_trace_rossmann.py",
+  "variant": "V2_customers_lagged",
+  "kinds": [
+    "linear",
+    "structural",
+    "struct_linear"
+  ],
+  "quick": false,
+  "internal_check": false,
+  "configurations": 3,
+  "all_checks_passed": 3,
+  "max_abs_diffs": {
+    "sto_test_pred_max_abs_diff": 0.0,
+    "sto_stage1_test_raw_max_abs_diff": 0.0,
+    "sto_test_correction_max_abs_diff": 0.0,
+    "sto_resid_r2_abs_diff": 4.163336342344337e-17,
+    "sto_test_rmse_log_abs_diff": 5.551115123125783e-17,
+    "sto_test_rmse_orig_abs_diff": 0.0
+  },
+  "runtime_min": 12.42,
+  "npz_sha256": "f2500d06d224a3126389f562c7202faa30da0c262fd9ad9f1b09de033f6cf7ce",
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}

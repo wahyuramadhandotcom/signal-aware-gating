@@ -1,0 +1,4 @@
+variant,stage1,n_val,n_test,g_best,gate_w,resid_val_r2,test_RMSE_log,test_RMSE_orig,runtime_min,sto_test_pred_equal,sto_test_pred_max_abs_diff,sto_stage1_test_raw_equal,sto_stage1_test_raw_max_abs_diff,sto_test_correction_equal,sto_test_correction_max_abs_diff,sto_gate_w_equal,sto_params_equal,sto_resid_r2_abs_diff,sto_test_rmse_log_abs_diff,sto_test_rmse_orig_abs_diff
+V1_customers_dropped,linear,119588,129333,3,0.9,0.5872126052508602,0.21187221205764392,1689.3900248213802,3.81,True,0.0,True,0.0,True,0.0,True,True,0.0,2.7755575615628914e-17,0.0
+V1_customers_dropped,structural,119588,129333,1,0.8,-0.02201056792347167,0.15452674561221594,1201.9667659740317,3.78,True,0.0,True,0.0,True,0.0,True,True,6.938893903907228e-17,2.7755575615628914e-17,0.0
+V1_customers_dropped,struct_linear,119588,129333,1,0.7,-0.027830343153494086,0.15423511809756812,1199.8318326705407,3.75,True,0.0,True,0.0,True,0.0,True,True,8.673617379884035e-17,2.7755575615628914e-17,0.0
