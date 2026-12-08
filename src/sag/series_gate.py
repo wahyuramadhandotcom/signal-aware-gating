@@ -288,6 +288,39 @@ def series_decisions(trace: Mapping, *, inverse: Optional[Callable] = np.expm1,
     return df
 
 
+def series_curves(trace: Mapping, *, panel: bool = False, clip: bool = True) -> Dict[int, Dict]:
+    """Per series (or, with panel=True, for the whole panel as unit 0): the validation RMSE
+    over the gate grid with the selected correction (model scale; its argmin is w*_i of
+    `series_decisions`), the test RMSE over the grid (model scale), and the test rows
+    (y, S1, correction) for outcomes. Used by `sag.multi_origin`; decisions are unchanged.
+    A series without test rows gets test = None."""
+    grid = np.asarray(trace["gate_grid"], float)
+    g = int(trace["g_best"])
+    yv, s1v = np.asarray(trace["y_val"], float), np.asarray(trace["s1_val"], float)
+    cv = np.asarray(trace["corrections_val"], float)[g]
+    yt, s1t = np.asarray(trace["y_test"], float), np.asarray(trace["s1_test"], float)
+    ct = np.asarray(trace["correction_test"], float)
+
+    def curve(y, s1, c):
+        return np.array([_rmse(y, _pred(s1, c, w, clip)) for w in grid])
+    if panel:
+        return {0: {"val": curve(yv, s1v, cv), "test": curve(yt, s1t, ct), "test_rows": (yt, s1t, ct)}}
+    sv, dv = np.asarray(trace["series_val"]), np.asarray(trace["days_val"], np.int64)
+    se, de = np.asarray(trace["series_test"]), np.asarray(trace["days_test"], np.int64)
+    ids, ov, av, bv = _groups(sv, dv)
+    out = {}
+    for k, s in enumerate(ids):
+        o = ov[av[k]:bv[k]]
+        out[int(s)] = {"val": curve(yv[o], s1v[o], cv[o]), "test": None, "test_rows": None}
+    ids_t, ot, at, bt = _groups(se, de)
+    for k, s in enumerate(ids_t):
+        o = ot[at[k]:bt[k]]
+        rows = (yt[o], s1t[o], ct[o])
+        out.setdefault(int(s), {"val": None})
+        out[int(s)].update(test=curve(*rows), test_rows=rows)
+    return out
+
+
 def panel_decision(trace: Mapping, *, inverse: Optional[Callable] = np.expm1, block: int = BLOCK,
                    n_boot: int = N_BOOT, seed: int = SEED, sensitivity: bool = True,
                    clip: bool = True) -> Dict[str, object]:

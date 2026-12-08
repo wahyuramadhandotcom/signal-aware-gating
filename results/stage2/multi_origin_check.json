@@ -1,0 +1,104 @@
+{
+  "A_pharma_per_series_identity": {
+    "n_rows": 128,
+    "n_mismatches": 0,
+    "first": [],
+    "passed": true
+  },
+  "B_rossmann_panel_identity": {
+    "n_rows": 4,
+    "n_mismatches": 0,
+    "first": [],
+    "passed": true
+  },
+  "C_summary_identity": {
+    "n_mismatches": 0,
+    "first": [],
+    "passed": true
+  },
+  "E_synthetic": {
+    "E1_blocks_used": true,
+    "E2_hand_computation": true,
+    "E3_origin0_test_changes_no_w": true,
+    "E3_origin1_test_changes_only_bt_at_origin0": true,
+    "E4_origin0_never_used_by_earlier_origins": true,
+    "E5_series_alone_equals_panel": true,
+    "E6_stability_by_hand": true,
+    "E6_panel_mode": true,
+    "passed": true
+  },
+  "D_origins": {
+    "D1_rossmann_origins_equal_exp07": true,
+    "D2_earthquake_origin_dates": true,
+    "D2_detail": [
+      {
+        "origin": 0,
+        "train_end": "2016-01-22",
+        "val_start": "2016-01-23",
+        "test_start": "2016-04-16",
+        "test_end": "2016-05-27"
+      },
+      {
+        "origin": 1,
+        "train_end": "2015-12-11",
+        "val_start": "2015-12-12",
+        "test_start": "2016-03-05",
+        "test_end": "2016-04-15"
+      },
+      {
+        "origin": 2,
+        "train_end": "2015-10-30",
+        "val_start": "2015-10-31",
+        "test_start": "2016-01-23",
+        "test_end": "2016-03-04"
+      },
+      {
+        "origin": 3,
+        "train_end": "2015-09-18",
+        "val_start": "2015-09-19",
+        "test_start": "2015-12-12",
+        "test_end": "2016-01-22"
+      }
+    ],
+    "D3_m5_rolling_origins": true,
+    "D3_detail": [
+      {
+        "origin": 0,
+        "train_end": "2016-01-17",
+        "val_start": "2016-01-18",
+        "test_start": "2016-04-11",
+        "test_end": "2016-05-22"
+      },
+      {
+        "origin": 1,
+        "train_end": "2015-12-06",
+        "val_start": "2015-12-07",
+        "test_start": "2016-02-29",
+        "test_end": "2016-04-10"
+      },
+      {
+        "origin": 2,
+        "train_end": "2015-10-25",
+        "val_start": "2015-10-26",
+        "test_start": "2016-01-18",
+        "test_end": "2016-02-28"
+      },
+      {
+        "origin": 3,
+        "train_end": "2015-09-13",
+        "val_start": "2015-09-14",
+        "test_start": "2015-12-07",
+        "test_end": "2016-01-17"
+      }
+    ],
+    "passed": true
+  },
+  "all_passed": true,
+  "runtime_min": 1.01,
+  "environment": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "platform": "win32"
+  }
+}

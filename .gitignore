@@ -21,3 +21,6 @@ results/**/*.npz
 .idea/
 Thumbs.db
 .DS_Store
+
+# Resumable run caches (prediction arrays; rebuilt by the scripts)
+results/**/cache_*/

@@ -86,6 +86,9 @@ M5 item-level series (intermittent demand) are left to a separate study (decisio
 - **Rolling origins (RQ3), as exp07 for Rossmann:** four origins k = 0..3 (0 = latest);
   test block 42 days ending 42*k days before the last date; validation block the 84 days
   before it (12 blocks of 7 days); training block everything before (expanding).
+  Code: `src/sag/origins.py`, which gives datasets identical to exp07's
+  `rossmann_origin_dataset` on Rossmann (checked, decision D25). The series kept are those
+  of the builder; origins do not re-select series.
 - **Earthquake origin (Favorita, H5):** test block 2016-04-16 to 2016-05-27 (42 days),
   validation 2016-01-23 to 2016-04-15 (84 days); for the multi-origin gate, three earlier
   origins stepping back 42 days (test blocks starting 2016-03-05, 2016-01-23, 2015-12-12).
@@ -126,10 +129,16 @@ All rules use only validation data.
   validation RMSE); centred-R2 point and lower-bound rules; grid-median rule; uncentred
   point rule; uncentred 5th-percentile rule; soft gate (w* times the share of bootstrap
   replicates with R2u > 0).
-- **Multi-origin gate (RQ3).** At origin k, w minimises the mean over origins j = k..3 of
-  RMSE_j(w) / RMSE_j(0) on the validation blocks. **A+B (`main_mo`):** the main rule
-  decides on or off; when on, w is the multi-origin w. Secondary: worst-case and
-  rolling-backtest variants.
+- **Multi-origin gate (RQ3).** Per series i, at origin k, w minimises the mean over
+  origins j = k..3 of RMSE_ij(w) / RMSE_ij(0) on the validation blocks; each block is
+  scored with its own origin's stage-one prediction and the correction of the stage-two
+  configuration selected on that origin's panel, on the model scale. **A+B (`main_mo`):**
+  the main rule of origin k decides on or off; when on, w is the multi-origin w.
+  Secondary: worst-case variant (largest ratio instead of the mean) and rolling-backtest
+  variant (origin k's validation block and the test blocks of origins j > k). First grid
+  value wins ties. A series needs its own validation block at origin k; earlier blocks
+  it lacks (a store that opens late) are not used, and the number of blocks used is
+  reported. Code: `src/sag/multi_origin.py` (decision D25).
 
 ## 7. Decision units
 
@@ -168,7 +177,7 @@ secondary family. Every hypothesis is reported whatever the outcome.
 | H1 | Validation gain predicts test gain among units where the main rule uses the correction, and not among units where it does not | Spearman rho per group; supported if rho_on > 0 (one-sided) and rho_on - rho_off > 0 with a 95% bootstrap interval over units excluding 0 |
 | **H2** | On units where the main rule does not use the correction, it reduces the test RMSE change against S1 relative to the scalar gate | paired Wilcoxon signed-rank test on per-unit (RMSE_main - RMSE_scalar) / RMSE_S1, one-sided; also reported: number of units worse than S1 under each rule |
 | **H3** | On units where the main rule uses the correction, its loss against the scalar gate is small | upper limit of the 90% bootstrap interval of the mean per-unit relative RMSE difference (main vs scalar) < 0.5%; per-unit differences > 2% reported; supported only if they occur in < 10% of these units |
-| H4 | The multi-origin gate makes w more stable across origins than the single-block gate | paired Wilcoxon on per-unit SD of w across the four origins, one-sided |
+| H4 | The multi-origin gate makes w more stable across origins than the single-block gate | paired Wilcoxon on per-series SD of w (population SD) across the four origins, series present at all four, one-sided |
 | H5 | Favorita, earthquake origin: the single-block gate has a larger regret than the multi-origin gate | per series on the earthquake test block: paired Wilcoxon signed-rank on regret(single) - regret(multi-origin), one-sided; also for the main rule vs A+B |
 | H6a | With an ETS first stage, the main rule is not worse than ETS alone | number of units worse than ETS alone and mean change; supported if the mean change <= 0.5% |
 | H6b | With an ETS first stage on M5, residual signal remains for some series and the main rule then improves on ETS alone | sign test over units where the rule uses the correction |
@@ -231,8 +240,10 @@ files; a batch that stops is resumed, never rerun with changed settings.
    (`sag/ets_panel.py`, checks `tools/s2_30_ets_panel_check.py`, pseudo split
    `tools/s2_31_ets_panel_pseudo.py`; decision D23); per-series and panel-level gate
    decisions (`sag/series_gate.py`, checks `tools/s2_40_series_gate_check.py`, pseudo
-   split `tools/s2_41_series_gate_pseudo.py`; decision D24). To do: multi-origin gate,
-   inference, runners and table assembly.
+   split `tools/s2_41_series_gate_pseudo.py`; decision D24); forecast origins and
+   multi-origin gate (`sag/origins.py`, `sag/multi_origin.py`, checks
+   `tools/s2_50_multi_origin_check.py`, pseudo origins `tools/s2_51_multi_origin_pseudo.py`;
+   decision D25). To do: inference, runners and table assembly.
 
 Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
 design (D21, D21a); runtime estimate (section 12).
