@@ -1,0 +1,51 @@
+{
+  "B_helpers": {
+    "pharma_bh_qvalues_identical": true,
+    "functions_equal_published": true,
+    "passed": true
+  },
+  "C_dm_hln_by_hand": {
+    "passed": true
+  },
+  "D_dependence": {
+    "wilcoxon_p_same_under_duplication": true,
+    "cluster_width_ratio": 1.0,
+    "naive_width_ratio": 0.4921,
+    "passed": true
+  },
+  "E_calibration": {
+    "rejection_rate_null": 0.048,
+    "passed": true
+  },
+  "F_hypotheses": {
+    "F1_rule_works_H1_H2_H3_H6a_H7": true,
+    "F2_rule_fails_H2_H3_not_supported": true,
+    "F3_H2_by_hand": true,
+    "F4_H3_estimate_share_by_hand": true,
+    "F5_H6b_by_hand": true,
+    "F6_H7_by_hand": true,
+    "F7_H4_H5_run_on_real_multi_origin_tables": true,
+    "F8_H4_estimate_by_hand": true,
+    "F9_intersection_union": true,
+    "F10_bh_family": true,
+    "passed": true
+  },
+  "G_rule_predictions_match_series_rmse": {
+    "passed": true
+  },
+  "A_rossmann_groupB_identity": {
+    "n_rows": 28,
+    "n_rows_published": 28,
+    "n_mismatches": 0,
+    "first": [],
+    "passed": true
+  },
+  "all_passed": true,
+  "runtime_min": 0.94,
+  "environment": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "platform": "win32"
+  }
+}

@@ -169,23 +169,43 @@ Per unit (series x first stage x origin):
 
 ## 9. Hypotheses and tests
 
-Primary hypotheses: H2 and H3. All others secondary. Benjamini-Hochberg over the
-secondary family. Every hypothesis is reported whatever the outcome.
+Code: `src/sag/inference.py` (decision D26). Primary hypotheses: H2 and H3. All others
+secondary. Every hypothesis is reported whatever the outcome.
 
-| ID | Hypothesis | Test (alpha = 0.05) |
+**Analysis units and dependence.** Each confirmation dataset (M5, Favorita) is analysed
+on its own. Decision units are series x first stage, on the series common to all four
+first stages (section 11); the primary split is used for H1-H3, H6 and H7, the rolling
+origins for H4 and the earthquake origins for H5. The same series under four first
+stages shares its data, so the inference unit is the series: rank and sign tests use the
+per-series mean over the series' qualifying units, and intervals and correlations use a
+cluster bootstrap over series (2,000 replicates, percentile intervals, fixed seeds
+20261208 + hypothesis number). Outcomes are on the original scale. Units whose
+validation residual has zero variance are left out of H1-H3 (section 11). Wilcoxon tests
+drop zero differences (zero_method "wilcox") and report how many series were non-zero.
+
+**Decision rules.** H2 and H3 are supported overall only if supported in both datasets
+(intersection-union; each at alpha = 0.05, no further adjustment). Secondary hypotheses
+with a p-value (H4, H5, H5b, H6b, H7 in both datasets) form one Benjamini-Hochberg family
+(q < 0.05); H1 and H6a are decided by their intervals.
+
+| ID | Hypothesis | Test |
 |---|---|---|
-| H1 | Validation gain predicts test gain among units where the main rule uses the correction, and not among units where it does not | Spearman rho per group; supported if rho_on > 0 (one-sided) and rho_on - rho_off > 0 with a 95% bootstrap interval over units excluding 0 |
-| **H2** | On units where the main rule does not use the correction, it reduces the test RMSE change against S1 relative to the scalar gate | paired Wilcoxon signed-rank test on per-unit (RMSE_main - RMSE_scalar) / RMSE_S1, one-sided; also reported: number of units worse than S1 under each rule |
-| **H3** | On units where the main rule uses the correction, its loss against the scalar gate is small | upper limit of the 90% bootstrap interval of the mean per-unit relative RMSE difference (main vs scalar) < 0.5%; per-unit differences > 2% reported; supported only if they occur in < 10% of these units |
-| H4 | The multi-origin gate makes w more stable across origins than the single-block gate | paired Wilcoxon on per-series SD of w (population SD) across the four origins, series present at all four, one-sided |
-| H5 | Favorita, earthquake origin: the single-block gate has a larger regret than the multi-origin gate | per series on the earthquake test block: paired Wilcoxon signed-rank on regret(single) - regret(multi-origin), one-sided; also for the main rule vs A+B |
-| H6a | With an ETS first stage, the main rule is not worse than ETS alone | number of units worse than ETS alone and mean change; supported if the mean change <= 0.5% |
-| H6b | With an ETS first stage on M5, residual signal remains for some series and the main rule then improves on ETS alone | sign test over units where the rule uses the correction |
-| H7 | The main rule's on/off decisions are more often correct than the scalar gate's | McNemar test on paired decisions, one-sided |
+| H1 | Validation gain predicts test gain among units where the main rule uses the correction, and not among units where it does not | units with w*_i > 0; Spearman rho between validation gain and test gain (at w*_i) in the on and off groups; supported if the 5th percentile of the cluster-bootstrap distribution of rho_on is > 0 and the 95% interval of rho_on - rho_off lies above 0 |
+| **H2** | On units where the main rule does not use the correction, it reduces the test RMSE change against S1 relative to the scalar gate | per unit d = (RMSE_main - RMSE_scalar) / RMSE_S1 x 100; Wilcoxon signed-rank test on the per-series mean of d, one-sided (d < 0); also reported: number of units worse than S1 under each rule |
+| **H3** | Where the scalar gate's correction helps, the main rule gives up little of that gain | units where the scalar correction improves on S1 on the test block (the outcome of the comparator, not used by the rule); d as in H2 (>= 0 by construction: the loss from not using a helpful correction); supported if the upper limit of the 90% cluster-bootstrap interval of the mean of d is < 0.5% and fewer than 10% of these units have d > 2% |
+| H4 | The multi-origin gate makes w more stable across origins than the single-block gate | per unit (series x first stage present at all four origins): SD of w (population SD) across origins, single block minus mo_val_mean; Wilcoxon on the per-series mean, one-sided (> 0) |
+| H5 | Favorita, earthquake origin: the single-block gate has a larger regret than the multi-origin gate | earthquake test block, per unit regret(single) - regret(mo_val_mean); Wilcoxon on the per-series mean, one-sided (> 0). H5b: the same for the main rule vs A+B |
+| H6a | With an ETS first stage, the main rule is not worse than ETS alone | ETS units; supported if the upper limit of the 90% cluster-bootstrap interval of the mean change against ETS alone is <= 0.5%; units worse than ETS alone reported |
+| H6b | With an ETS first stage, residual signal remains for some series and the main rule then improves on ETS alone | ETS units where the main rule uses the correction; sign test (improved vs worse, ties dropped), one-sided |
+| H7 | The main rule's on/off decisions are more often correct than the scalar gate's | per unit correctness (use of the correction agrees with whether w*_i beats w = 0 on the test block); Wilcoxon on the per-series mean of correct(main) - correct(scalar), one-sided (> 0); exact McNemar per first stage reported as description |
 
-Inference on forecast accuracy (reported with every comparison): Diebold-Mariano with
-HLN correction per series; for panels, loss differences averaged per date with
-Newey-West variance; two-dimensional bootstrap (series x 7-day blocks, 2,000 replicates).
+**Forecast-accuracy inference** (reported with every comparison of two forecasts):
+Diebold-Mariano test with HLN correction per series (`protocol.diebold_mariano`); for
+the panel, the procedures of the published AR-LRX inference (groupB_inference, checked
+identical on Rossmann): loss differences averaged per date with Newey-West variance
+(bandwidth floor(4 (T/100)^(2/9)) and 7), moving-block bootstrap over dates (7 and 14
+days), cluster bootstrap over series, and the two-way bootstrap over series and 7-day
+date blocks (2,000 replicates) of the relative RMSE difference.
 
 ## 10. Sensitivity analyses (pre-specified)
 
@@ -243,7 +263,9 @@ files; a batch that stops is resumed, never rerun with changed settings.
    split `tools/s2_41_series_gate_pseudo.py`; decision D24); forecast origins and
    multi-origin gate (`sag/origins.py`, `sag/multi_origin.py`, checks
    `tools/s2_50_multi_origin_check.py`, pseudo origins `tools/s2_51_multi_origin_pseudo.py`;
-   decision D25). To do: inference, runners and table assembly.
+   decision D25); inference (`sag/inference.py`, checks `tools/s2_60_inference_check.py`,
+   pseudo origins `tools/s2_61_inference_pseudo.py`; decision D26). To do: runners and
+   table assembly.
 
 Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
 design (D21, D21a); runtime estimate (section 12).

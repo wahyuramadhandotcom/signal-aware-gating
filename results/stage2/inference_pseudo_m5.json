@@ -1,0 +1,156 @@
+{
+  "script": "tools/s2_61_inference_pseudo.py",
+  "note": "pseudo origins inside the training block; no estimate, interval, p-value or decision saved",
+  "dataset": "m5",
+  "stores_subset": null,
+  "n_boot": 2000,
+  "first_stages_run": [
+    "linear",
+    "structural",
+    "struct_linear",
+    "ets"
+  ],
+  "origins": [
+    {
+      "origin": 0,
+      "train_end": "2014-06-15",
+      "val_start": "2014-06-16",
+      "test_start": "2014-09-08",
+      "test_end": "2014-10-19"
+    },
+    {
+      "origin": 1,
+      "train_end": "2014-05-04",
+      "val_start": "2014-05-05",
+      "test_start": "2014-07-28",
+      "test_end": "2014-09-07"
+    },
+    {
+      "origin": 2,
+      "train_end": "2014-03-23",
+      "val_start": "2014-03-24",
+      "test_start": "2014-06-16",
+      "test_end": "2014-07-27"
+    },
+    {
+      "origin": 3,
+      "train_end": "2014-02-09",
+      "val_start": "2014-02-10",
+      "test_start": "2014-05-05",
+      "test_end": "2014-06-15"
+    }
+  ],
+  "primary_units": {
+    "n_units": 280,
+    "n_series": 70,
+    "first_stages": [
+      "ets",
+      "linear",
+      "struct_linear",
+      "structural"
+    ]
+  },
+  "hypotheses": {
+    "m5|H1": {
+      "n_series": 70,
+      "n_units": 262,
+      "computable": true
+    },
+    "m5|H2": {
+      "n_series": 50,
+      "n_units": 95,
+      "computable": true
+    },
+    "m5|H3": {
+      "n_series": 70,
+      "n_units": 242,
+      "computable": true
+    },
+    "m5|H4": {
+      "n_series": 70,
+      "n_units": 280,
+      "computable": true
+    },
+    "m5|H5": {
+      "n_series": 70,
+      "n_units": 280,
+      "computable": true
+    },
+    "m5|H5b": {
+      "n_series": 70,
+      "n_units": 280,
+      "computable": true
+    },
+    "m5|H6a": {
+      "n_series": 70,
+      "n_units": 70,
+      "computable": true
+    },
+    "m5|H6b": {
+      "n_series": 24,
+      "n_units": 24,
+      "computable": true
+    },
+    "m5|H7": {
+      "n_series": 70,
+      "n_units": 280,
+      "computable": true
+    }
+  },
+  "runtime_min": {
+    "hypotheses": 0.14,
+    "total": 1.05
+  },
+  "panel_main_vs_scalar_origin0": {
+    "linear": {
+      "n_rows": 2940,
+      "n_series": 70,
+      "n_dates": 42,
+      "forecasts_identical": false,
+      "non_finite_fields": [],
+      "per_series_dm_finite": 10,
+      "per_series_dm_undefined_identical_forecasts": 60,
+      "per_series_dm_undefined_other": 0
+    },
+    "structural": {
+      "n_rows": 2940,
+      "n_series": 70,
+      "n_dates": 42,
+      "forecasts_identical": false,
+      "non_finite_fields": [],
+      "per_series_dm_finite": 18,
+      "per_series_dm_undefined_identical_forecasts": 52,
+      "per_series_dm_undefined_other": 0
+    },
+    "struct_linear": {
+      "n_rows": 2940,
+      "n_series": 70,
+      "n_dates": 42,
+      "forecasts_identical": false,
+      "non_finite_fields": [],
+      "per_series_dm_finite": 15,
+      "per_series_dm_undefined_identical_forecasts": 55,
+      "per_series_dm_undefined_other": 0
+    },
+    "ets": {
+      "n_rows": 2940,
+      "n_series": 70,
+      "n_dates": 42,
+      "forecasts_identical": false,
+      "non_finite_fields": [],
+      "per_series_dm_finite": 34,
+      "per_series_dm_undefined_identical_forecasts": 36,
+      "per_series_dm_undefined_other": 0
+    }
+  },
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}
