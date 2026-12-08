@@ -234,7 +234,12 @@ split). In every variant the minimum number of blocks is counted in blocks of 7 
   analyses. Every case is counted and reported. Comparisons between first stages use the
   series and rows common to all first stages.
 - Runs are performed on the reference machine (Windows, Python 3.10.11, packages in
-  `requirements.txt`); results are written once; reruns are logged.
+  `requirements.txt`) with `tools/s3_run.py --mode confirm`, which refuses to run unless
+  the tag `prereg-v1` is in the history of the checked-out commit and the working tree is
+  clean; every job records the commit and environment, is written once (atomically), and
+  is listed with its SHA-256 in `jobs_manifest.csv`; every run and failure is logged in
+  `run_log.csv` (decision D27). Tables are assembled only by `tools/s3_analyse.py` from
+  the stored jobs.
 - Any deviation from this document is recorded in a "Deviations" section of the
   results report with its reason; none is applied silently.
 
@@ -253,6 +258,13 @@ Favorita; ETS specification selection takes about 0.5 s per series (0.6 min for 
 About 17 h in total (planning margin 50%). Every batch writes its own log and result
 files; a batch that stops is resumed, never rerun with changed settings.
 
+Job plan (`src/sag/runner.py`, decision D27): per split the four first-stage traces with
+their gate decisions and the references seasonal naive, XGBoost and LightGBM (ETS alone
+is the stage one of the ETS trace); on the primary split also AR-LRX-Aug (structural and
+structural-linear first stages) and the four traces with stage-two seeds 1 to 4. M5:
+5 splits, 53 jobs; Favorita: 9 splits, 81 jobs. Runs are split into batches with
+`--max-hours`.
+
 ## 13. Open items before registration
 
 1. Complete analysis code written and tested end to end on the pseudo split of the
@@ -264,8 +276,10 @@ files; a batch that stops is resumed, never rerun with changed settings.
    multi-origin gate (`sag/origins.py`, `sag/multi_origin.py`, checks
    `tools/s2_50_multi_origin_check.py`, pseudo origins `tools/s2_51_multi_origin_pseudo.py`;
    decision D25); inference (`sag/inference.py`, checks `tools/s2_60_inference_check.py`,
-   pseudo origins `tools/s2_61_inference_pseudo.py`; decision D26). To do: runners and
-   table assembly.
+   pseudo origins `tools/s2_61_inference_pseudo.py`; decision D26); runner and table
+   assembly (`sag/runner.py`, `tools/s3_run.py`, `tools/s3_analyse.py`, checks
+   `tools/s3_00_runner_check.py`; decision D27). To do: the complete pseudo-split run of
+   both datasets with the final code, whose commit this document then cites.
 
 Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
 design (D21, D21a); runtime estimate (section 12).

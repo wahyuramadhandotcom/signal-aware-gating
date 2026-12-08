@@ -1,0 +1,52 @@
+{
+  "A_datasets": {
+    "m5": true,
+    "favorita_subset": true,
+    "passed": true
+  },
+  "B_jobs_call_published_code": {
+    "trace_equals_run_arlrx": true,
+    "xgboost_equals_published": true,
+    "lightgbm_equals_published": true,
+    "seasonal_naive_equals_published": true,
+    "aug_structural_equals_published": true,
+    "seed_changes_predictions": true,
+    "seed_restored": true,
+    "seed_restored_after_failure": true,
+    "passed": true
+  },
+  "C_store": {
+    "stray_tmp_not_done": true,
+    "saved_done": true,
+    "manifest_sha256": true,
+    "failure_logged_and_raised": true,
+    "passed": true
+  },
+  "D_plan": {
+    "passed": true
+  },
+  "E_confirm_guard": {
+    "passed": true,
+    "current_repository": "tag prereg-v1 not found: register first (plan step 7)"
+  },
+  "G_analysis_masking": {
+    "passed": true
+  },
+  "F_pseudo_splits": {
+    "m5": {
+      "inside_training_block": true,
+      "eq_differs_from_rolling": true
+    },
+    "favorita": {
+      "inside_training_block": true,
+      "eq_differs_from_rolling": true
+    },
+    "passed": true
+  },
+  "all_passed": true,
+  "runtime_min": 2.87,
+  "environment": {
+    "python": "3.10.11",
+    "platform": "win32"
+  }
+}

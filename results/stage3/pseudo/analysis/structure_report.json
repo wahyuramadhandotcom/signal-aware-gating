@@ -1,0 +1,107 @@
+{
+  "mode": "pseudo",
+  "datasets": [
+    "m5"
+  ],
+  "n_boot": 2000,
+  "git": {
+    "commit": "c263232d48a6badbfa7f113326c728a387db9881",
+    "dirty_files": [
+      "M .gitignore",
+      " M docs/decision_log.md",
+      " M prereg/PREREGISTRATION_DRAFT.md",
+      "?? src/sag/datasets.py",
+      "?? src/sag/runner.py",
+      "?? tools/s3_00_runner_check.py",
+      "?? tools/s3_analyse.py",
+      "?? tools/s3_run.py"
+    ],
+    "prereg_tag": "",
+    "tag_is_ancestor": false
+  },
+  "tables": {
+    "rules": {
+      "shape": [
+        76,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "decision_accuracy": 4
+      }
+    },
+    "accuracy": {
+      "shape": [
+        35,
+        39
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "multiorigin": {
+      "shape": [
+        48,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "seeds": {
+      "shape": [
+        60,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "panel_level": {
+      "shape": [
+        20,
+        12
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "counts": {
+      "shape": [
+        20,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "ets_n_ok": 15,
+        "ets_n_ses_only": 15,
+        "ets_n_excluded": 15
+      }
+    },
+    "hypotheses": {
+      "shape": [
+        9,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "n_series": 2,
+        "n_units": 2,
+        "estimate": 2,
+        "ci_lo": 6,
+        "ci_hi": 6,
+        "statistic": 3,
+        "p": 5,
+        "q_bh": 6
+      }
+    }
+  },
+  "all_structures_ok": true,
+  "runtime_min": 0.13,
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}

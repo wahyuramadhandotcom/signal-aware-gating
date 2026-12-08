@@ -24,3 +24,8 @@ Thumbs.db
 
 # Resumable run caches (prediction arrays; rebuilt by the scripts)
 results/**/cache_*/
+
+# Runner job files (prediction arrays; SHA-256 in jobs_manifest.csv) and quick code tests
+results/stage3/*/jobs/
+results/stage3/*/last_failure.txt
+results/stage3/*_quick/
