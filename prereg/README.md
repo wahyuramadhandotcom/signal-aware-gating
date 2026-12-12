@@ -1,9 +1,12 @@
 # Pre-registration
 
-No confirmatory experiment has been run yet.
+`PREREGISTRATION.md` is the registered study plan (research questions, hypotheses,
+gating rules, data subsets, decision units, tolerance bounds, test statistics, and the
+obligation to report every outcome). It is frozen at the git tag `prereg-v1` and
+archived with the release of that tag on Zenodo (DOI in the main `README.md`). It was
+registered before any model was fitted on the confirmation datasets (M5, Favorita).
 
-The pre-registration (research questions, hypotheses, gating rule, data subsets,
-decision units, tolerance bounds, test statistics, and the obligation to report every
-outcome) will be committed here and pushed to GitHub **before** the first run on the
-confirmation datasets (M5, Favorita). Analyses of the development datasets
+The file is not edited after registration. Analyses of the development datasets
 (PharmaSales, Rossmann) that precede it are exploratory and are reported as such.
+Deviations from the registered plan are reported in the results report, each with its
+reason.

@@ -3,9 +3,11 @@
 Working title: *When Validation Gains Mislead: Signal-Aware Gating for Residual Hybrid
 Forecasting across Pharmaceutical and Retail Demand Regimes.*
 
-**Status: in preparation.** No confirmatory experiment has been run. The
-pre-registration will be committed to `prereg/` and pushed before the first run on the
-confirmation datasets.
+**Status: pre-registered.** The study plan `prereg/PREREGISTRATION.md` is frozen at
+the git tag `prereg-v1` and archived on Zenodo (DOI: to be added after archiving). It was
+registered before any model was fitted on the confirmation datasets (M5, Favorita). The
+confirmatory runs (`tools/s3_run.py --mode confirm`) refuse to run on a commit that does
+not contain the tag. No confirmatory result exists yet.
 
 ## Question
 
@@ -26,7 +28,7 @@ not used to design it.
 
 The first-stage models, the residual hybrid, the experimental protocol (rules C1 to C8)
 and the development results come from the AR-LRX repository, included as a git submodule
-pinned to tag `v1.0-dissertation` (public code-only release, see decision D16):
+pinned to tag `v1.0-dissertation-code` (public code-only release, see decision D13r):
 
 - code: `external/arlrx`
 - paper: W. Ramadhan et al., AR-LRX: Robustness of Adaptive Residual Linear
@@ -41,13 +43,13 @@ an exponential smoothing first stage, M5 and Favorita builders) live in `src/sag
 ## Layout
 
 ```
-external/arlrx/              AR-LRX submodule (tag v1.0-dissertation)
+external/arlrx/              AR-LRX submodule (tag v1.0-dissertation-code)
 data/dev/arlrx_results/      copy of AR-LRX results/, incl. prediction archives (not tracked)
 data/dev/arlrx_results.sha256  SHA-256 manifest of that copy (tracked)
 data/raw/                    M5 and Favorita, downloaded by script (not tracked)
 src/sag/                     new code
 tools/                       scripts, numbered by stage (s1_*, s2_*, ...)
-prereg/                      pre-registration
+prereg/                      pre-registration (PREREGISTRATION.md, tag prereg-v1)
 results/                     outputs of this repository
 ```
 
@@ -89,3 +91,9 @@ The check must report `OK: 182 files`.
 W. Ramadhan et al., Machine learning approaches for pharmaceutical demand forecasting:
 a bibliometric and systematic review of methods and research trends, *Ingénierie des
 Systèmes d'Information* 31(1):179-191, 2026, doi:10.18280/isi.310117.
+
+## Licence
+
+Code in this repository: MIT licence (`LICENSE`). Documents and result tables
+(`prereg/`, `docs/`, `results/`): CC BY 4.0. The datasets are not part of this
+repository and keep their own licences and competition rules.

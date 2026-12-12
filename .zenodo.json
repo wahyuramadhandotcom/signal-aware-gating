@@ -1,0 +1,54 @@
+{
+  "upload_type": "software",
+  "title": "Signal-aware gating for residual hybrid forecasting: pre-registration and analysis code (prereg-v1)",
+  "description": "<p>Pre-registration (<code>prereg/PREREGISTRATION.md</code>) and complete analysis code for the study <em>When validation gains mislead: signal-aware gating for residual hybrid forecasting across pharmaceutical and retail demand regimes</em>. This version is the registration snapshot (git tag prereg-v1), archived before any model was fitted on the confirmation datasets (M5, Favorita). The analysis code was tested end to end on pseudo splits of the training blocks only (commit 9783315). Datasets are not redistributed.</p>",
+  "creators": [
+    {
+      "name": "Ramadhan, Wahyu",
+      "affiliation": "Faculty of Computer Science, Universitas Dian Nuswantoro, Semarang, Indonesia; Department of Information Technology, Universitas Islam Negeri Mataram, Indonesia"
+    },
+    {
+      "name": "Noersasongko, Edi",
+      "affiliation": "Faculty of Computer Science, Universitas Dian Nuswantoro, Semarang, Indonesia"
+    },
+    {
+      "name": "Syukur, Abdul",
+      "affiliation": "Faculty of Computer Science, Universitas Dian Nuswantoro, Semarang, Indonesia"
+    },
+    {
+      "name": "Soeleman, Moch Arief",
+      "affiliation": "Faculty of Computer Science, Universitas Dian Nuswantoro, Semarang, Indonesia"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "prereg-v1",
+  "keywords": [
+    "demand forecasting",
+    "residual hybrid",
+    "gating",
+    "pre-registration",
+    "XGBoost",
+    "exponential smoothing",
+    "M5",
+    "Favorita"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.22266/ijies2026.1130.54",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.18280/isi.310117",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/wahyuramadhandotcom/arlrx-code/tree/v1.0-dissertation-code",
+      "relation": "requires",
+      "scheme": "url"
+    }
+  ]
+}

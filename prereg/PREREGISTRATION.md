@@ -1,11 +1,13 @@
-# Pre-registration (DRAFT v1, 2026-12-12)
+# Pre-registration v1 (registered 2026-12-12)
 
-**Status: DRAFT, NOT REGISTERED.** This document becomes the pre-registration only when
-(1) every item marked **[OPEN]** is closed, (2) it is renamed `PREREGISTRATION.md`,
-committed, tagged `prereg-v1`, pushed, and archived on Zenodo, and (3) all of this
-happens before any model is fitted on a confirmation dataset (M5, Favorita).
-No model has been fitted on M5 or Favorita at the time of writing (only their training
-blocks were used, for the pseudo-split tests of section 13). No open item remains.
+**Status: REGISTERED.** This document is frozen at the git tag `prereg-v1` of this
+repository and archived with the release of that tag on Zenodo. The DOI of the archive
+is listed in `README.md` and in `docs/decision_log.md` (a document cannot hold the DOI
+of its own archive). Registration took place before any model was fitted on a
+confirmation dataset (M5, Favorita): only their training blocks were used, for the
+pseudo-split tests of section 13. The confirmatory runner refuses to run on a commit
+that does not contain the tag (section 11). This file is not edited after registration;
+any later change to the study is a deviation and is reported as section 11 prescribes.
 
 **Title (working).** When validation gains mislead: signal-aware gating for residual
 hybrid forecasting across pharmaceutical and retail demand regimes.
@@ -275,9 +277,9 @@ structural-linear first stages) and the four traces with stage-two seeds 1 to 4.
 5 splits, 53 jobs; Favorita: 9 splits, 81 jobs. Runs are split into batches with
 `--max-hours`.
 
-## 13. Open items before registration
+## 13. Readiness at registration
 
-None. Closed in order: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and
+No open item remained at registration. Closed in order: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and
 blind audit, H5 design (D21, D21a); runtime estimate (section 12); complete analysis code
 written and tested end to end on the training blocks only (decision D22):
 
