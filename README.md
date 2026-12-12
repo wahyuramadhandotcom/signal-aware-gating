@@ -4,7 +4,8 @@ Working title: *When Validation Gains Mislead: Signal-Aware Gating for Residual 
 Forecasting across Pharmaceutical and Retail Demand Regimes.*
 
 **Status: pre-registered.** The study plan `prereg/PREREGISTRATION.md` is frozen at
-the git tag `prereg-v1` and archived on Zenodo (DOI: to be added after archiving). It was
+the git tag `prereg-v1` and archived on Zenodo, doi:10.5281/zenodo.25109070
+(https://doi.org/10.5281/zenodo.25109070). It was
 registered before any model was fitted on the confirmation datasets (M5, Favorita). The
 confirmatory runs (`tools/s3_run.py --mode confirm`) refuse to run on a commit that does
 not contain the tag. No confirmatory result exists yet.
