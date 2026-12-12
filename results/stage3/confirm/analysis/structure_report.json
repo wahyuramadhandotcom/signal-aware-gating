@@ -1,0 +1,104 @@
+{
+  "mode": "confirm",
+  "datasets": [
+    "m5",
+    "favorita"
+  ],
+  "n_boot": 2000,
+  "git": {
+    "commit": "d3394691a85591708c575a37968db31765c4b84b",
+    "dirty_files": [],
+    "prereg_tag": "7682154da8999eeee7eadc47c2c0e16a271fffb1",
+    "tag_is_ancestor": true
+  },
+  "tables": {
+    "rules": {
+      "shape": [
+        152,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "decision_accuracy": 8
+      }
+    },
+    "accuracy": {
+      "shape": [
+        70,
+        41
+      ],
+      "non_finite_unexpected": [
+        "dateDM_NW5",
+        "dateDM_NW5_p",
+        "dateDM_NW4",
+        "dateDM_NW4_p"
+      ],
+      "nan_counts_allowed": {}
+    },
+    "multiorigin": {
+      "shape": [
+        144,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "seeds": {
+      "shape": [
+        120,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "panel_level": {
+      "shape": [
+        56,
+        12
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "counts": {
+      "shape": [
+        56,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "ets_n_ok": 42,
+        "ets_n_ses_only": 42,
+        "ets_n_excluded": 42
+      }
+    },
+    "hypotheses": {
+      "shape": [
+        18,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "n_series": 2,
+        "n_units": 2,
+        "estimate": 2,
+        "ci_lo": 12,
+        "ci_hi": 12,
+        "statistic": 4,
+        "p": 8,
+        "q_bh": 10
+      }
+    }
+  },
+  "all_structures_ok": false,
+  "runtime_min": 2.28,
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}

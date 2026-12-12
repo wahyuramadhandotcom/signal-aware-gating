@@ -1,0 +1,19 @@
+dataset,hypothesis,test,n_series,n_units,estimate,ci_lo,ci_hi,statistic,p,supported,note,q_bh,family
+m5,H1,"Spearman rho_on - rho_off, cluster bootstrap 95%",70.0,280.0,-0.1494196049934698,-0.39512731283438984,0.17934828245067896,0.37892047597819006,,False,"rho_on 0.3789 (5th pct 0.2632), rho_off 0.5283; units on/off: 241/39; replicates with both groups evaluable: 2000/2000",,secondary
+m5,H2,"Wilcoxon signed-rank on series means, one-sided",27.0,39.0,16.02110643941012,,,378.0,1.0,False,"nonzero series 27; median 15.0419; units worse than S1: main 0, scalar 1",,primary
+m5,H3,"mean loss, cluster bootstrap 90%",70.0,278.0,1.8541684046057552,1.2765351233852642,2.432160958088827,0.1223021582733813,,False,share of units with loss > 2.0%: 0.1223; min loss 0,,primary
+m5,H4,"Wilcoxon signed-rank on series means, one-sided",70.0,280.0,0.03566769106536724,,,2269.0,8.397583509293869e-13,True,nonzero series 67; median 0.0295,2.239355602478365e-12,secondary
+m5,H6a,"mean change vs ETS, cluster bootstrap 90%",70.0,70.0,-17.058360127173803,-19.469570170507463,-14.686946314908857,,,True,units worse than ETS alone: 0; correction used: 54,,secondary
+m5,H6b,"sign test, one-sided",54.0,54.0,1.0,,,54.0,5.551115123125783e-17,True,improved 54 of 54 non-tied units,2.220446049250313e-16,secondary
+m5,H7,"Wilcoxon on series means of correctness difference, one-sided",70.0,280.0,-0.13214285714285715,,,0.0,0.9999979716736829,False,"accuracy main 0.8607, scalar 0.9929; McNemar (main right/scalar right) ets: 1/15, p=1; linear: 0/9, p=1; struct_linear: 0/5, p=1; structural: 0/9, p=1",1.0,secondary
+favorita,H1,"Spearman rho_on - rho_off, cluster bootstrap 95%",1187.0,4439.0,0.23391632818755004,0.18586258919078488,0.28361933471668216,0.690290728948488,,True,"rho_on 0.6903 (5th pct 0.6679), rho_off 0.4564; units on/off: 2834/1605; replicates with both groups evaluable: 2000/2000",,secondary
+favorita,H2,"Wilcoxon signed-rank on series means, one-sided",1134.0,1914.0,4.536594036490846,,,535055.0,1.0,False,"nonzero series 1061; median 4.6460; units worse than S1: main 0, scalar 118",,primary
+favorita,H3,"mean loss, cluster bootstrap 90%",1187.0,4109.0,2.76949856457029,2.630529340107212,2.9082225467319525,0.28717449501095155,,False,share of units with loss > 2.0%: 0.2872; min loss 0,,primary
+favorita,H4,"Wilcoxon signed-rank on series means, one-sided",1187.0,4748.0,0.10422736195612771,,,705049.0,5.76367192437177e-196,True,nonzero series 1187; median 0.0957,4.610937539497416e-195,secondary
+favorita,H5,"Wilcoxon on series means of regret(single) - regret(mo_val_mean), one-sided",1187.0,4748.0,-0.1391255995507418,,,404020.0,3.009282318632293e-06,True,nonzero series 1184; median 0.3127,4.814851709811669e-06,secondary
+favorita,H5b,"Wilcoxon on series means of regret(main) - regret(main_mo), one-sided",1187.0,4748.0,0.10717047099629184,,,169142.0,4.53666130814466e-05,True,nonzero series 762; median 0.0000,6.04888174419288e-05,secondary
+favorita,H6a,"mean change vs ETS, cluster bootstrap 90%",1187.0,1187.0,1.0410014840237052,0.26353482270918827,1.986077485638232,,,False,units worse than ETS alone: 19; correction used: 89,,secondary
+favorita,H6b,"sign test, one-sided",89.0,89.0,0.7865168539325843,,,70.0,2.478744783881068e-08,True,improved 70 of 89 non-tied units,4.957489567762136e-08,secondary
+favorita,H7,"Wilcoxon on series means of correctness difference, one-sided",1187.0,4748.0,-0.28833192923336143,,,8216.0,1.0,False,"accuracy main 0.6422, scalar 0.9305; McNemar (main right/scalar right) ets: 54/888, p=1; linear: 14/208, p=1; struct_linear: 36/200, p=1; structural: 14/191, p=1",1.0,secondary
+all,H2,supported in every dataset (intersection-union),,,,,,,,False,"m5: False, favorita: False",,primary
+all,H3,supported in every dataset (intersection-union),,,,,,,,False,"m5: False, favorita: False",,primary
