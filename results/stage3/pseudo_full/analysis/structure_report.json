@@ -1,0 +1,99 @@
+{
+  "mode": "pseudo",
+  "datasets": [
+    "m5",
+    "favorita"
+  ],
+  "n_boot": 2000,
+  "git": {
+    "commit": "9783315fe28614ba7a94b1da79a94e01d78c68a8",
+    "dirty_files": [],
+    "prereg_tag": "",
+    "tag_is_ancestor": false
+  },
+  "tables": {
+    "rules": {
+      "shape": [
+        152,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "decision_accuracy": 8
+      }
+    },
+    "accuracy": {
+      "shape": [
+        70,
+        39
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "multiorigin": {
+      "shape": [
+        144,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "seeds": {
+      "shape": [
+        120,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "panel_level": {
+      "shape": [
+        56,
+        12
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {}
+    },
+    "counts": {
+      "shape": [
+        56,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "ets_n_ok": 42,
+        "ets_n_ses_only": 42,
+        "ets_n_excluded": 42
+      }
+    },
+    "hypotheses": {
+      "shape": [
+        18,
+        14
+      ],
+      "non_finite_unexpected": [],
+      "nan_counts_allowed": {
+        "n_series": 2,
+        "n_units": 2,
+        "estimate": 2,
+        "ci_lo": 12,
+        "ci_hi": 12,
+        "statistic": 4,
+        "p": 8,
+        "q_bh": 10
+      }
+    }
+  },
+  "all_structures_ok": true,
+  "runtime_min": 4.76,
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.22621-SP0",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "seed": "42",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "statsmodels": "0.14.6"
+  }
+}

@@ -1,10 +1,11 @@
-# Pre-registration (DRAFT v0, 2026-12-07)
+# Pre-registration (DRAFT v1, 2026-12-12)
 
 **Status: DRAFT, NOT REGISTERED.** This document becomes the pre-registration only when
 (1) every item marked **[OPEN]** is closed, (2) it is renamed `PREREGISTRATION.md`,
 committed, tagged `prereg-v1`, pushed, and archived on Zenodo, and (3) all of this
 happens before any model is fitted on a confirmation dataset (M5, Favorita).
-No model has been fitted on M5 or Favorita at the time of writing.
+No model has been fitted on M5 or Favorita at the time of writing (only their training
+blocks were used, for the pseudo-split tests of section 13). No open item remains.
 
 **Title (working).** When validation gains mislead: signal-aware gating for residual
 hybrid forecasting across pharmaceutical and retail demand regimes.
@@ -15,7 +16,10 @@ Nuswantoro). Corresponding author: wahyu@uinmataram.ac.id.
 
 **Code.** github.com/wahyuramadhandotcom/signal-aware-gating (this repository);
 AR-LRX code as submodule `external/arlrx` = github.com/wahyuramadhandotcom/arlrx-code,
-tag `v1.0-dissertation-code`.
+tag `v1.0-dissertation-code`. The complete analysis code was tested end to end at commit
+**9783315** (section 13); between that commit and the registration tag only documents and
+result files change, which `git diff 9783315 prereg-v1 -- src tools external` (empty)
+shows.
 
 ---
 
@@ -245,18 +249,24 @@ split). In every variant the minimum number of blocks is counted in blocks of 7 
 
 ## 12. Compute budget
 
-From the runtime pilot on training blocks only (`results/stage2/runtime_pilot.json`,
-reference machine): one AR-LRX run (full grid) takes about 1.0 min on M5 and 7.9 min on
-Favorita; ETS specification selection takes about 0.5 s per series (0.6 min for M5,
-10 min for Favorita). Estimated wall time, run in batches of at most a few hours:
+Measured on the reference machine by the complete pseudo-split run at commit 9783315
+(`results/stage3/pseudo_full/run_log.csv`; training blocks only): total job time 41.7 min
+for M5 (53 jobs) and 504.4 min for Favorita (81 jobs). Per Favorita job, mean minutes:
+linear, structural and structural-linear traces 5.8-6.2, ETS trace 12.4, XGBoost 5.5,
+LightGBM 1.7, seasonal naive 0.03, AR-LRX-Aug 5.3-5.9. The confirmatory splits have
+1.43-1.57 times as many training and validation rows as their pseudo counterparts
+(earthquake origins 1.08-1.09), counted from dates and sizes only. Scaling each split's
+measured time by its row ratio gives about 60 min for M5 and about 693 min (11.6 h) for
+Favorita, about 12.6 h in total; with a 50% planning margin, about 19 h, run in batches of
+three hours (`--max-hours 3`).
 
-| Dataset | Splits | Per split | Total |
+| Dataset | Splits (jobs) | Pseudo run, measured | Confirmatory run, estimated |
 |---|---|---|---|
-| M5 | primary + 4 origins (5) | 3 AR-LRX first stages + ETS hybrid + XGBoost + LightGBM, about 8 min | about 40 min, plus about 25 min for seeds 1 to 4 |
-| Favorita | primary + 4 origins + earthquake origin + 3 earlier origins (9) | about 80 min (ETS hybrid about 40 min) | about 12 h, plus about 4 h for seeds 1 to 4 |
+| M5 | primary + 4 rolling origins (53) | 41.7 min | about 60 min |
+| Favorita | primary + 4 rolling + 4 earthquake origins (81) | 504.4 min | about 693 min |
 
-About 17 h in total (planning margin 50%). Every batch writes its own log and result
-files; a batch that stops is resumed, never rerun with changed settings.
+Every batch writes its own log and result files; a batch that stops is resumed, never
+rerun with changed settings.
 
 Job plan (`src/sag/runner.py`, decision D27): per split the four first-stage traces with
 their gate decisions and the references seasonal naive, XGBoost and LightGBM (ETS alone
@@ -267,19 +277,20 @@ structural-linear first stages) and the four traces with stage-two seeds 1 to 4.
 
 ## 13. Open items before registration
 
-1. Complete analysis code written and tested end to end on the pseudo split of the
-   training blocks only, before registration (decision D22). Done: panel ETS first stage
-   (`sag/ets_panel.py`, checks `tools/s2_30_ets_panel_check.py`, pseudo split
-   `tools/s2_31_ets_panel_pseudo.py`; decision D23); per-series and panel-level gate
-   decisions (`sag/series_gate.py`, checks `tools/s2_40_series_gate_check.py`, pseudo
-   split `tools/s2_41_series_gate_pseudo.py`; decision D24); forecast origins and
-   multi-origin gate (`sag/origins.py`, `sag/multi_origin.py`, checks
-   `tools/s2_50_multi_origin_check.py`, pseudo origins `tools/s2_51_multi_origin_pseudo.py`;
-   decision D25); inference (`sag/inference.py`, checks `tools/s2_60_inference_check.py`,
-   pseudo origins `tools/s2_61_inference_pseudo.py`; decision D26); runner and table
-   assembly (`sag/runner.py`, `tools/s3_run.py`, `tools/s3_analyse.py`, checks
-   `tools/s3_00_runner_check.py`; decision D27). To do: the complete pseudo-split run of
-   both datasets with the final code, whose commit this document then cites.
+None. Closed in order: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and
+blind audit, H5 design (D21, D21a); runtime estimate (section 12); complete analysis code
+written and tested end to end on the training blocks only (decision D22):
 
-Closed: PharmaSales licence (CC BY-NC 4.0, D20); Favorita builder and blind audit, H5
-design (D21, D21a); runtime estimate (section 12).
+- components, each with its own checks against published results or hand computations and
+  a pseudo-split run: panel ETS first stage (`sag/ets_panel.py`, D23), per-series and
+  panel-level gate decisions (`sag/series_gate.py`, D24), forecast origins and
+  multi-origin gate (`sag/origins.py`, `sag/multi_origin.py`, D25), inference
+  (`sag/inference.py`, D26), runner and table assembly (`sag/runner.py`,
+  `tools/s3_run.py`, `tools/s3_analyse.py`, D27);
+- the complete pseudo-split run of both datasets with the final code (decision D28):
+  commit 9783315, clean working tree, all 134 planned jobs (M5 53, Favorita 81) finished
+  without failure between 2026-12-08 14:16 and 2026-12-09 07:56 on the reference
+  machine; `results/stage3/pseudo_full/`: `run_log.csv` (every job: commit 9783315,
+  dirty = False), `jobs_manifest.csv` (SHA-256 of all 134 job files, re-checked:
+  no mismatch), and the analysis of both datasets (`analysis/structure_report.json`:
+  every table complete and finite; all estimates masked in the tracked tables).
