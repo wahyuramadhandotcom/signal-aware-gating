@@ -5,7 +5,22 @@
   "creators": [
     {
       "name": "Ramadhan, Wahyu",
-      "affiliation": "Department of Information Technology, Universitas Islam Negeri Mataram, Indonesia"
+      "affiliation": "Department of Information Technology, Universitas Islam Negeri Mataram, Mataram, Indonesia",
+      "orcid": "0000-0002-9764-6128"
+    },
+    {
+      "name": "Haeruddin",
+      "affiliation": "Department of Information Technology, Faculty of Computer Science, Universitas Internasional Batam, Batam, Indonesia",
+      "orcid": "0000-0003-0377-2244"
+    },
+    {
+      "name": "Qososi, Sayidina Ahmadal",
+      "affiliation": "Data and Research Division, Bimajaya, Mataram, Indonesia"
+    },
+    {
+      "name": "Jamaluddin",
+      "affiliation": "Department of Informatics Education, Universitas Hamzanwadi, Selong, Indonesia",
+      "orcid": "0000-0001-9826-2591"
     }
   ],
   "license": "MIT",
