@@ -6,6 +6,7 @@ gating for residual hybrid demand forecasting (M5 and Favorita).
 - **Status:** confirmatory study completed. The study plan `prereg/PREREGISTRATION.md` was
   frozen at the git tag `prereg-v1` and archived on Zenodo before any model was fitted on
   the confirmation datasets (M5, Favorita): doi:10.5281/zenodo.25109070.
+- **Results archive:** release `results-v1`, doi:10.5281/zenodo.25171726.
 - **Confirmatory runs:** 134 jobs (53 M5, 81 Favorita), all from commit `04eabaa`, record
   in `results/stage3/confirm/run_log.csv`.
 - **Every decision after registration** is logged in `docs/decision_log.md` (D1 to D39).
