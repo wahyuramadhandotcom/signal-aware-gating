@@ -1,7 +1,7 @@
 # Signal-aware gating for residual hybrid forecasting
 
-Code, run records and result tables of the paper *When do validation gains mislead? A
-pre-registered test of signal-aware gating in residual hybrid demand forecasting*.
+Code, run records and result tables of a pre-registered confirmatory study of signal-aware
+gating for residual hybrid demand forecasting (M5 and Favorita).
 
 - **Status:** confirmatory study completed. The study plan `prereg/PREREGISTRATION.md` was
   frozen at the git tag `prereg-v1` and archived on Zenodo before any model was fitted on

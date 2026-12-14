@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "Signal-aware gating for residual hybrid forecasting: pre-registered study, analysis code and results",
-  "description": "<p>Analysis code, run records and result tables for the pre-registered study <em>When do validation gains mislead? A pre-registered test of signal-aware gating in residual hybrid demand forecasting</em>. The study plan was registered before any confirmatory run (git tag prereg-v1, doi:10.5281/zenodo.25109070). Datasets are not redistributed.</p>",
+  "description": "<p>Analysis code, run records and result tables for a pre-registered confirmatory study of signal-aware gating for residual hybrid demand forecasting. The study plan was registered before any confirmatory run (git tag prereg-v1, doi:10.5281/zenodo.25109070). Datasets are not redistributed.</p>",
   "creators": [
     {
       "name": "Ramadhan, Wahyu",
