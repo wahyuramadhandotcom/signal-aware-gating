@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Confirmatory tests of the registered hypotheses (primary split for H1--H3, H6, H7; rolling origins for H4; earthquake origins for H5). Estimates are on the scale given in the first column; intervals are cluster-bootstrap intervals over series (95\% for H1, 90\% for H3 and H6a); $q$ is the Benjamini--Hochberg value within the family of secondary hypotheses with a $p$-value. H2 and H3 are primary. Estimates are means over series of per-series values; Series and Units count the series and units that qualify for the test. The rank and sign tests (H2, H4, H5, H5b, H6b, H7) work on ranks or signs, so their direction can differ from that of the mean (H5, Section~\ref{sec:origins}).}
+\label{tab:hypotheses}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrlllc@{}}
+\toprule
+Hypothesis and statistic & Dataset & Series & Units & Estimate & Interval & $p$ & $q$ & Supported \\
+\midrule
+H1: $\rho_{\mathrm{on}}-\rho_{\mathrm{off}}$ & M5 & 70 & 280 & $-$0.149 & [$-$0.40, 0.18] & -- & -- & no \\
+H1: $\rho_{\mathrm{on}}-\rho_{\mathrm{off}}$ & Favorita & 1,187 & 4,439 & 0.234 & [0.19, 0.28] & -- & -- & yes \\
+\addlinespace
+H2: $d$ (\% of RMSE$_{S_1}$) & M5 & 27 & 39 & 16.0 & -- & 1.000 & -- & no \\
+H2: $d$ (\% of RMSE$_{S_1}$) & Favorita & 1,134 & 1,914 & 4.5 & -- & 1.000 & -- & no \\
+\addlinespace
+H3: mean loss (\%) & M5 & 70 & 278 & 1.9 & [1.3, 2.4] & -- & -- & no \\
+H3: mean loss (\%) & Favorita & 1,187 & 4,109 & 2.8 & [2.6, 2.9] & -- & -- & no \\
+\addlinespace
+H4: $\Delta$ SD of $w$ & M5 & 70 & 280 & 0.036 & -- & $<$0.001 & $<$0.001 & yes \\
+H4: $\Delta$ SD of $w$ & Favorita & 1,187 & 4,748 & 0.104 & -- & $<$0.001 & $<$0.001 & yes \\
+H5: $\Delta$ regret (pp) & Favorita & 1,187 & 4,748 & $-$0.139 & -- & $<$0.001 & $<$0.001 & yes \\
+H5b: $\Delta$ regret (pp) & Favorita & 1,187 & 4,748 & 0.107 & -- & $<$0.001 & $<$0.001 & yes \\
+H6a: change vs ETS (\%) & M5 & 70 & 70 & $-$17.1 & [$-$19.5, $-$14.7] & -- & -- & yes \\
+H6a: change vs ETS (\%) & Favorita & 1,187 & 1,187 & 1.0 & [0.3, 2.0] & -- & -- & no \\
+H6b: share improved & M5 & 54 & 54 & 1.000 & -- & $<$0.001 & $<$0.001 & yes \\
+H6b: share improved & Favorita & 89 & 89 & 0.787 & -- & $<$0.001 & $<$0.001 & yes \\
+H7: $\Delta$ correctness & M5 & 70 & 280 & $-$0.132 & -- & 1.000 & 1.000 & no \\
+H7: $\Delta$ correctness & Favorita & 1,187 & 4,748 & $-$0.288 & -- & 1.000 & 1.000 & no \\
+\addlinespace
+H2: both datasets (intersection-union) & both & & & & & & & no \\
+H3: both datasets (intersection-union) & both & & & & & & & no \\
+\bottomrule
+\end{tabular}}
+\end{table}

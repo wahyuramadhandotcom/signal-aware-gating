@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Protection and opportunity of the gating rules on the primary split, pooled over the four first stages (M5: 280 units; Favorita: 4,748 units). Used: share of units in which the correction is used (\%); Worse: units with a test RMSE above $S_1$ alone; Worst: largest RMSE increase against $S_1$ (\%); Gain: mean RMSE reduction against $S_1$ (\%, mean over first stages); Regret: mean excess RMSE over the best $w$ on the test grid (\%); Correct: share of correct on/off decisions. Indented rows are the pre-specified sensitivity variants of the main rule.}
+\label{tab:tradeoff}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{M5} & \multicolumn{6}{c}{Favorita} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+Rule & Used & Worse & Worst & Gain & Regret & Correct & Used & Worse & Worst & Gain & Regret & Correct \\
+\midrule
+Scalar gate, per series ($w^*_i$) & 100 & 2 & 25 & 33.6 & 1.7 & 0.99 & 93 & 330 & 584 & 13.9 & 6.1 & 0.93 \\
+Scalar gate, panel (published AR-LRX) & 100 & 7 & 25 & 33.7 & 1.4 & 0.99 & 100 & 433 & 439 & 13.6 & 7.2 & 0.87 \\
+Ungated ($w=1$) & 100 & 7 & 25 & 33.7 & 1.4 & 0.99 & 100 & 782 & 837 & 11.0 & 10.1 & 0.87 \\
+Binary ($w\in\{0,1\}$) & 99 & 6 & 25 & 33.7 & 1.4 & 0.98 & 73 & 393 & 837 & 11.2 & 10.3 & 0.74 \\
+\addlinespace
+\textbf{Main rule (registered)} & 86 & 1 & 25 & 31.8 & 4.2 & 0.86 & 60 & 212 & 374 & 12.3 & 8.3 & 0.64 \\
+\quad 5th instead of 10th percentile & 83 & 1 & 25 & 31.1 & 5.2 & 0.83 & 57 & 199 & 374 & 12.0 & 8.7 & 0.62 \\
+\quad 20th instead of 10th percentile & 90 & 1 & 25 & 32.4 & 3.3 & 0.90 & 64 & 244 & 584 & 12.5 & 7.9 & 0.68 \\
+\quad at least 8 blocks & 86 & 1 & 25 & 31.8 & 4.2 & 0.86 & 60 & 212 & 374 & 12.3 & 8.3 & 0.64 \\
+\quad at least 12 blocks & 86 & 1 & 25 & 31.8 & 4.2 & 0.86 & 60 & 212 & 374 & 12.3 & 8.3 & 0.64 \\
+\quad 14-day bootstrap blocks & 86 & 1 & 25 & 31.6 & 4.4 & 0.86 & 60 & 220 & 374 & 12.3 & 8.3 & 0.64 \\
+\quad centred $R^2$ & 67 & 1 & 25 & 23.3 & 23.3 & 0.67 & 40 & 124 & 374 & 8.0 & 16.3 & 0.48 \\
+\quad 1,000 replicates & 86 & 1 & 25 & 31.8 & 4.2 & 0.86 & 60 & 213 & 374 & 12.3 & 8.3 & 0.64 \\
+\quad 5,000 replicates & 86 & 1 & 25 & 31.8 & 4.2 & 0.86 & 60 & 214 & 374 & 12.2 & 8.4 & 0.64 \\
+\addlinespace
+Centred $R^2>0$ (point) & 98 & 2 & 25 & 33.2 & 2.6 & 0.97 & 58 & 229 & 584 & 9.9 & 12.6 & 0.62 \\
+Centred $R^2$, lower bound & 62 & 1 & 25 & 21.3 & 27.1 & 0.62 & 35 & 98 & 374 & 7.3 & 17.6 & 0.45 \\
+Centred $R^2$, grid median & 96 & 2 & 25 & 32.3 & 4.1 & 0.95 & 52 & 190 & 584 & 9.4 & 13.4 & 0.57 \\
+Uncentred $R^2_u>0$ (point) & 99 & 2 & 25 & 33.6 & 1.8 & 0.98 & 72 & 291 & 584 & 12.7 & 7.6 & 0.74 \\
+Uncentred $R^2_u$, 5th percentile & 83 & 1 & 25 & 31.1 & 5.2 & 0.83 & 57 & 199 & 374 & 12.0 & 8.7 & 0.62 \\
+Soft gate & 100 & 1 & 25 & 33.4 & 2.0 & -- & 92 & 283 & 395 & 13.3 & 7.0 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

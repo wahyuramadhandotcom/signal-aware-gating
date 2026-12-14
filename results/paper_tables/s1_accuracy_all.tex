@@ -1,0 +1,103 @@
+\begin{table}[p]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Test accuracy of the main rule against all comparators, M5, primary split, original scale. RMSE: panel RMSE of the main rule and of the comparator; $\Delta$ and interval as in Table 7 of the paper; GM: geometric mean of per-series RMSE ratios; RMSSE: mean RMSSE of main rule / comparator; DM: series favouring main rule / comparator (5\% level).}
+\label{tab:S-acc-m5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrlrrr@{}}
+\toprule
+Comparison & RMSE main & RMSE comp. & $\Delta$ (\%) & Interval & GM & RMSSE & DM \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Main rule with the linear first stage}} \\
+\quad vs S1[linear] & 92.1 & 153.7 & $-$40.1 & [$-$44.5, $-$34.7] & 0.708 & 0.780/1.083 & 60/0 \\
+\quad vs scalar[linear] & 92.1 & 92.1 & $+$0.0 & [0.0, 0.1] & 1.009 & 0.780/0.771 & 0/7 \\
+\quad vs panel\_scalar[linear] & 92.1 & 91.5 & $+$0.7 & [$-$0.2, 2.4] & 1.007 & 0.780/0.773 & 2/5 \\
+\quad vs S1[ets] & 92.1 & 131.9 & $-$30.2 & [$-$38.8, $-$19.5] & 0.809 & 0.780/0.950 & 44/1 \\
+\quad vs seasonal\_naive & 92.1 & 199.4 & $-$53.8 & [$-$60.1, $-$45.9] & 0.521 & 0.780/1.631 & 70/0 \\
+\quad vs xgboost & 92.1 & 89.3 & $+$3.1 & [$-$0.8, 7.0] & 1.016 & 0.780/0.768 & 4/13 \\
+\quad vs lightgbm & 92.1 & 86.6 & $+$6.3 & [1.3, 11.3] & 1.036 & 0.780/0.752 & 1/17 \\
+\quad vs aug\_structural & 92.1 & 106.4 & $-$13.5 & [$-$25.2, $-$1.8] & 0.959 & 0.780/0.822 & 21/10 \\
+\quad vs aug\_struct\_linear & 92.1 & 111.2 & $-$17.2 & [$-$29.2, $-$5.1] & 0.946 & 0.780/0.870 & 22/9 \\
+\multicolumn{8}{@{}l}{\textit{Main rule with the structural first stage}} \\
+\quad vs S1[structural] & 149.8 & 233.1 & $-$35.7 & [$-$52.3, $-$20.8] & 0.557 & 1.006/1.786 & 61/0 \\
+\quad vs scalar[structural] & 149.8 & 123.8 & $+$21.0 & [6.2, 32.2] & 1.037 & 1.006/0.935 & 0/8 \\
+\quad vs panel\_scalar[structural] & 149.8 & 120.3 & $+$24.5 & [7.8, 36.0] & 1.044 & 1.006/0.915 & 2/12 \\
+\quad vs S1[ets] & 149.8 & 131.9 & $+$13.5 & [$-$14.5, 53.0] & 0.937 & 1.006/0.950 & 24/9 \\
+\quad vs seasonal\_naive & 149.8 & 199.4 & $-$24.9 & [$-$41.0, $-$12.6] & 0.603 & 1.006/1.631 & 62/5 \\
+\quad vs xgboost & 149.8 & 89.3 & $+$67.7 & [27.2, 110.8] & 1.176 & 1.006/0.768 & 3/36 \\
+\quad vs lightgbm & 149.8 & 86.6 & $+$72.9 & [30.7, 118.5] & 1.200 & 1.006/0.752 & 1/39 \\
+\quad vs aug\_structural & 149.8 & 106.4 & $+$40.7 & [15.2, 59.1] & 1.110 & 1.006/0.822 & 6/37 \\
+\quad vs aug\_struct\_linear & 149.8 & 111.2 & $+$34.6 & [13.2, 49.7] & 1.095 & 1.006/0.870 & 8/32 \\
+\multicolumn{8}{@{}l}{\textit{Main rule with the structural-linear first stage}} \\
+\quad vs S1[struct\_linear] & 137.9 & 244.6 & $-$43.6 & [$-$57.5, $-$26.5] & 0.558 & 0.987/1.731 & 64/1 \\
+\quad vs scalar[struct\_linear] & 137.9 & 129.2 & $+$6.8 & [0.1, 19.1] & 1.019 & 0.987/0.943 & 0/4 \\
+\quad vs panel\_scalar[struct\_linear] & 137.9 & 127.1 & $+$8.5 & [0.2, 22.6] & 1.027 & 0.987/0.918 & 1/8 \\
+\quad vs S1[ets] & 137.9 & 131.9 & $+$4.6 & [$-$17.6, 36.0] & 0.921 & 0.987/0.950 & 25/7 \\
+\quad vs seasonal\_naive & 137.9 & 199.4 & $-$30.8 & [$-$42.1, $-$22.2] & 0.593 & 0.987/1.631 & 65/0 \\
+\quad vs xgboost & 137.9 & 89.3 & $+$54.5 & [23.5, 86.4] & 1.157 & 0.987/0.768 & 3/35 \\
+\quad vs lightgbm & 137.9 & 86.6 & $+$59.2 & [27.3, 92.3] & 1.180 & 0.987/0.752 & 1/41 \\
+\quad vs aug\_structural & 137.9 & 106.4 & $+$29.6 & [10.9, 47.2] & 1.092 & 0.987/0.822 & 5/33 \\
+\quad vs aug\_struct\_linear & 137.9 & 111.2 & $+$24.0 & [9.5, 36.7] & 1.077 & 0.987/0.870 & 7/34 \\
+\multicolumn{8}{@{}l}{\textit{Main rule with the ets first stage}} \\
+\quad vs S1[ets] & 93.5 & 131.9 & $-$29.1 & [$-$37.3, $-$19.1] & 0.820 & 0.791/0.950 & 39/0 \\
+\quad vs scalar[ets] & 93.5 & 93.1 & $+$0.5 & [0.1, 1.5] & 1.020 & 0.791/0.773 & 0/5 \\
+\quad vs panel\_scalar[ets] & 93.5 & 93.1 & $+$0.4 & [$-$0.1, 1.4] & 1.019 & 0.791/0.775 & 0/5 \\
+\quad vs seasonal\_naive & 93.5 & 199.4 & $-$53.1 & [$-$60.1, $-$44.7] & 0.528 & 0.791/1.631 & 69/0 \\
+\quad vs xgboost & 93.5 & 89.3 & $+$4.8 & [$-$0.2, 10.3] & 1.030 & 0.791/0.768 & 5/14 \\
+\quad vs lightgbm & 93.5 & 86.6 & $+$8.0 & [2.0, 14.3] & 1.051 & 0.791/0.752 & 4/18 \\
+\quad vs aug\_structural & 93.5 & 106.4 & $-$12.1 & [$-$25.9, 0.1] & 0.972 & 0.791/0.822 & 18/10 \\
+\quad vs aug\_struct\_linear & 93.5 & 111.2 & $-$15.9 & [$-$29.6, $-$2.8] & 0.959 & 0.791/0.870 & 21/10 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[p]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Test accuracy of the main rule against all comparators, Favorita, primary split, original scale. RMSE: panel RMSE of the main rule and of the comparator; $\Delta$ and interval as in Table 7 of the paper; GM: geometric mean of per-series RMSE ratios; RMSSE: mean RMSSE of main rule / comparator; DM: series favouring main rule / comparator (5\% level).}
+\label{tab:S-acc-favorita}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrlrrr@{}}
+\toprule
+Comparison & RMSE main & RMSE comp. & $\Delta$ (\%) & Interval & GM & RMSSE & DM \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Main rule with the linear first stage}} \\
+\quad vs S1[linear] & 386.1 & 518.5 & $-$25.5 & [$-$34.9, $-$16.4] & 0.845 & 0.915/1.053 & 780/4 \\
+\quad vs scalar[linear] & 386.1 & 381.0 & $+$1.3 & [0.6, 2.6] & 1.018 & 0.915/0.901 & 0/145 \\
+\quad vs panel\_scalar[linear] & 386.1 & 414.4 & $-$6.8 & [$-$13.4, 0.4] & 0.963 & 0.915/0.941 & 635/179 \\
+\quad vs S1[ets] & 386.1 & 798.6 & $-$51.7 & [$-$70.2, $-$25.3] & 0.852 & 0.915/1.065 & 561/71 \\
+\quad vs seasonal\_naive & 386.1 & 612.4 & $-$37.0 & [$-$46.9, $-$25.0] & 0.767 & 0.915/1.229 & 823/19 \\
+\quad vs xgboost & 386.1 & 407.9 & $-$5.3 & [$-$13.3, 2.9] & 0.991 & 0.915/0.919 & 270/170 \\
+\quad vs lightgbm & 386.1 & 421.3 & $-$8.3 & [$-$17.1, 1.1] & 0.997 & 0.915/0.917 & 125/152 \\
+\quad vs aug\_structural & 386.1 & 435.3 & $-$11.3 & [$-$23.1, 0.7] & 0.993 & 0.915/0.933 & 224/181 \\
+\quad vs aug\_struct\_linear & 386.1 & 556.1 & $-$30.6 & [$-$40.6, $-$19.7] & 0.948 & 0.915/0.970 & 395/106 \\
+\multicolumn{8}{@{}l}{\textit{Main rule with the structural first stage}} \\
+\quad vs S1[structural] & 559.2 & 935.9 & $-$40.3 & [$-$47.4, $-$31.8] & 0.805 & 1.080/1.380 & 707/7 \\
+\quad vs scalar[structural] & 559.2 & 558.1 & $+$0.2 & [0.0, 0.5] & 1.014 & 1.080/1.066 & 5/130 \\
+\quad vs panel\_scalar[structural] & 559.2 & 735.6 & $-$24.0 & [$-$34.1, $-$13.3] & 1.009 & 1.080/1.081 & 87/196 \\
+\quad vs S1[ets] & 559.2 & 798.6 & $-$30.0 & [$-$53.3, 4.2] & 0.983 & 1.080/1.065 & 240/294 \\
+\quad vs seasonal\_naive & 559.2 & 612.4 & $-$8.7 & [$-$16.7, 0.4] & 0.885 & 1.080/1.229 & 634/117 \\
+\quad vs xgboost & 559.2 & 407.9 & $+$37.1 & [20.1, 62.5] & 1.144 & 1.080/0.919 & 81/530 \\
+\quad vs lightgbm & 559.2 & 421.3 & $+$32.7 & [20.7, 49.9] & 1.150 & 1.080/0.917 & 56/536 \\
+\quad vs aug\_structural & 559.2 & 435.3 & $+$28.5 & [20.6, 38.2] & 1.145 & 1.080/0.933 & 38/630 \\
+\quad vs aug\_struct\_linear & 559.2 & 556.1 & $+$0.6 & [$-$9.8, 13.8] & 1.094 & 1.080/0.970 & 78/448 \\
+\multicolumn{8}{@{}l}{\textit{Main rule with the structural-linear first stage}} \\
+\quad vs S1[struct\_linear] & 544.1 & 965.2 & $-$43.6 & [$-$50.5, $-$35.6] & 0.781 & 1.064/1.371 & 661/32 \\
+\quad vs scalar[struct\_linear] & 544.1 & 545.4 & $-$0.2 & [$-$0.9, 0.3] & 1.012 & 1.064/1.050 & 13/142 \\
+\quad vs panel\_scalar[struct\_linear] & 544.1 & 589.2 & $-$7.7 & [$-$12.3, $-$4.7] & 1.005 & 1.064/1.057 & 400/404 \\
+\quad vs S1[ets] & 544.1 & 798.6 & $-$31.9 & [$-$54.9, 3.9] & 0.971 & 1.064/1.065 & 256/292 \\
+\quad vs seasonal\_naive & 544.1 & 612.4 & $-$11.2 & [$-$18.7, $-$2.1] & 0.875 & 1.064/1.229 & 643/150 \\
+\quad vs xgboost & 544.1 & 407.9 & $+$33.4 & [10.9, 62.4] & 1.130 & 1.064/0.919 & 71/535 \\
+\quad vs lightgbm & 544.1 & 421.3 & $+$29.1 & [12.1, 49.7] & 1.136 & 1.064/0.917 & 40/562 \\
+\quad vs aug\_structural & 544.1 & 435.3 & $+$25.0 & [11.1, 41.0] & 1.132 & 1.064/0.933 & 38/653 \\
+\quad vs aug\_struct\_linear & 544.1 & 556.1 & $-$2.2 & [$-$13.9, 12.9] & 1.080 & 1.064/0.970 & 73/504 \\
+\multicolumn{8}{@{}l}{\textit{Main rule with the ets first stage}} \\
+\quad vs S1[ets] & 815.0 & 798.6 & $+$2.0 & [$-$0.2, 10.3] & 1.004 & 1.074/1.065 & 27/1 \\
+\quad vs scalar[ets] & 815.0 & 836.8 & $-$2.6 & [$-$16.3, 5.3] & 1.044 & 1.074/1.050 & 5/334 \\
+\quad vs panel\_scalar[ets] & 815.0 & 771.1 & $+$5.7 & [$-$0.9, 22.4] & 1.071 & 1.074/1.006 & 21/416 \\
+\quad vs seasonal\_naive & 815.0 & 612.4 & $+$33.1 & [$-$12.5, 103.2] & 0.904 & 1.074/1.229 & 637/127 \\
+\quad vs xgboost & 815.0 & 407.9 & $+$99.8 & [31.2, 223.7] & 1.168 & 1.074/0.919 & 55/461 \\
+\quad vs lightgbm & 815.0 & 421.3 & $+$93.4 & [27.6, 201.7] & 1.174 & 1.074/0.917 & 51/474 \\
+\quad vs aug\_structural & 815.0 & 435.3 & $+$87.2 & [25.0, 177.1] & 1.170 & 1.074/0.933 & 102/536 \\
+\quad vs aug\_struct\_linear & 815.0 & 556.1 & $+$46.6 & [$-$4.1, 129.6] & 1.117 & 1.074/0.970 & 131/319 \\
+\bottomrule
+\end{tabular}}
+\end{table}

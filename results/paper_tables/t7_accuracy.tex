@@ -1,0 +1,34 @@
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Test accuracy of the main rule against the comparators (primary split, original scale). $\Delta$: relative difference of the panel RMSE (\%; negative favours the main rule) with the 95\% two-way bootstrap interval over series and 7-day date blocks; GM: geometric mean of the per-series RMSE ratios; DM: number of series in which the Diebold--Mariano test with the HLN correction favours the main rule / the comparator at the 5\% level. The other first stages are reported in the supplementary material.}
+\label{tab:accuracy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrlrrrlrr@{}}
+\toprule
+ & \multicolumn{4}{c}{M5 (70 series)} & \multicolumn{4}{c}{Favorita (1,187 series)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Comparison & $\Delta$ & Interval & GM & DM & $\Delta$ & Interval & GM & DM \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Main rule with the linear first stage}} \\
+\quad vs $S_1$ alone & $-$40.1 & [$-$44.5, $-$34.7] & 0.708 & 60/0 & $-$25.5 & [$-$34.9, $-$16.4] & 0.845 & 780/4 \\
+\quad vs Scalar gate, per series & $+$0.0 & [0.0, 0.1] & 1.009 & 0/7 & $+$1.3 & [0.6, 2.6] & 1.018 & 0/145 \\
+\quad vs Scalar gate, panel (published AR-LRX) & $+$0.7 & [$-$0.2, 2.4] & 1.007 & 2/5 & $-$6.8 & [$-$13.4, 0.4] & 0.963 & 635/179 \\
+\quad vs ETS alone & $-$30.2 & [$-$38.8, $-$19.5] & 0.809 & 44/1 & $-$51.7 & [$-$70.2, $-$25.3] & 0.852 & 561/71 \\
+\quad vs XGBoost (global) & $+$3.1 & [$-$0.8, 7.0] & 1.016 & 4/13 & $-$5.3 & [$-$13.3, 2.9] & 0.991 & 270/170 \\
+\quad vs LightGBM (global) & $+$6.3 & [1.3, 11.3] & 1.036 & 1/17 & $-$8.3 & [$-$17.1, 1.1] & 0.997 & 125/152 \\
+\quad vs AR-LRX-Aug, structural & $-$13.5 & [$-$25.2, $-$1.8] & 0.959 & 21/10 & $-$11.3 & [$-$23.1, 0.7] & 0.993 & 224/181 \\
+\quad vs AR-LRX-Aug, structural-linear & $-$17.2 & [$-$29.2, $-$5.1] & 0.946 & 22/9 & $-$30.6 & [$-$40.6, $-$19.7] & 0.948 & 395/106 \\
+\quad vs Seasonal naive & $-$53.8 & [$-$60.1, $-$45.9] & 0.521 & 70/0 & $-$37.0 & [$-$46.9, $-$25.0] & 0.767 & 823/19 \\
+\addlinespace
+\multicolumn{9}{@{}l}{\textit{Main rule with the ets first stage}} \\
+\quad vs $S_1$ alone & $-$29.1 & [$-$37.3, $-$19.1] & 0.820 & 39/0 & $+$2.0 & [$-$0.2, 10.3] & 1.004 & 27/1 \\
+\quad vs Scalar gate, per series & $+$0.5 & [0.1, 1.5] & 1.020 & 0/5 & $-$2.6 & [$-$16.3, 5.3] & 1.044 & 5/334 \\
+\quad vs Scalar gate, panel (published AR-LRX) & $+$0.4 & [$-$0.1, 1.4] & 1.019 & 0/5 & $+$5.7 & [$-$0.9, 22.4] & 1.071 & 21/416 \\
+\quad vs XGBoost (global) & $+$4.8 & [$-$0.2, 10.3] & 1.030 & 5/14 & $+$99.8 & [31.2, 223.7] & 1.168 & 55/461 \\
+\quad vs LightGBM (global) & $+$8.0 & [2.0, 14.3] & 1.051 & 4/18 & $+$93.4 & [27.6, 201.7] & 1.174 & 51/474 \\
+\quad vs AR-LRX-Aug, structural & $-$12.1 & [$-$25.9, 0.1] & 0.972 & 18/10 & $+$87.2 & [25.0, 177.1] & 1.170 & 102/536 \\
+\quad vs AR-LRX-Aug, structural-linear & $-$15.9 & [$-$29.6, $-$2.8] & 0.959 & 21/10 & $+$46.6 & [$-$4.1, 129.6] & 1.117 & 131/319 \\
+\quad vs Seasonal naive & $-$53.1 & [$-$60.1, $-$44.7] & 0.528 & 69/0 & $+$33.1 & [$-$12.5, 103.2] & 0.904 & 637/127 \\
+\bottomrule
+\end{tabular}}
+\end{table}

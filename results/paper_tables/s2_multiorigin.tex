@@ -1,0 +1,87 @@
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Multi-origin gates pooled over origins (all origins). Units: series $\times$ origin; Worse: units worse than $S_1$; Gain: mean RMSE reduction against $S_1$ (\%); Regret (\%); Same: share of series with the same on/off decision at all origins; SD $w$: mean standard deviation of $w$ across origins.}\label{tab:S-mo}\\
+\toprule
+First stage & Gate & Units & Worse & Gain & Regret & Same & SD $w$ \\
+\midrule
+\endfirsthead
+\toprule
+First stage & Gate & Units & Worse & Gain & Regret & Same & SD $w$ \\
+\midrule
+\endhead
+\multicolumn{8}{@{}l}{\textit{M5, rolling origins}} \\
+\quad Linear & single & 280 & 9 & 27.1 & 1.2 & 1.00 & 0.049 \\
+\quad Linear & mo\_val\_mean & 280 & 11 & 27.0 & 1.2 & 1.00 & 0.024 \\
+\quad Linear & mo\_val\_worst & 280 & 8 & 27.1 & 1.1 & 1.00 & 0.027 \\
+\quad Linear & mo\_bt\_mean & 280 & 8 & 27.1 & 1.1 & 1.00 & 0.049 \\
+\quad Linear & main & 280 & 6 & 26.9 & 1.4 & 0.86 & 0.088 \\
+\quad Linear & main\_mo & 280 & 6 & 26.8 & 1.4 & 0.86 & 0.070 \\
+\quad Structural & single & 280 & 4 & 46.4 & 6.4 & 1.00 & 0.081 \\
+\quad Structural & mo\_val\_mean & 280 & 4 & 46.7 & 6.2 & 1.00 & 0.044 \\
+\quad Structural & mo\_val\_worst & 280 & 4 & 45.7 & 8.4 & 1.00 & 0.030 \\
+\quad Structural & mo\_bt\_mean & 280 & 4 & 46.6 & 6.3 & 1.00 & 0.059 \\
+\quad Structural & main & 280 & 4 & 45.1 & 8.7 & 0.89 & 0.105 \\
+\quad Structural & main\_mo & 280 & 4 & 45.3 & 8.7 & 0.89 & 0.079 \\
+\quad Structural-linear & single & 280 & 3 & 45.7 & 5.1 & 1.00 & 0.054 \\
+\quad Structural-linear & mo\_val\_mean & 280 & 4 & 45.7 & 5.2 & 1.00 & 0.029 \\
+\quad Structural-linear & mo\_val\_worst & 280 & 3 & 45.4 & 5.7 & 1.00 & 0.021 \\
+\quad Structural-linear & mo\_bt\_mean & 280 & 4 & 45.7 & 5.0 & 1.00 & 0.041 \\
+\quad Structural-linear & main & 280 & 3 & 45.4 & 5.5 & 0.94 & 0.070 \\
+\quad Structural-linear & main\_mo & 280 & 3 & 45.4 & 5.6 & 0.94 & 0.048 \\
+\quad ETS & single & 280 & 33 & 19.4 & 3.5 & 1.00 & 0.150 \\
+\quad ETS & mo\_val\_mean & 280 & 35 & 19.4 & 3.5 & 1.00 & 0.093 \\
+\quad ETS & mo\_val\_worst & 280 & 23 & 19.4 & 3.6 & 1.00 & 0.060 \\
+\quad ETS & mo\_bt\_mean & 280 & 34 & 19.4 & 3.4 & 1.00 & 0.097 \\
+\quad ETS & main & 280 & 24 & 14.6 & 11.3 & 0.30 & 0.330 \\
+\quad ETS & main\_mo & 280 & 24 & 14.6 & 11.4 & 0.30 & 0.318 \\
+\multicolumn{8}{@{}l}{\textit{Favorita, rolling origins}} \\
+\quad Linear & single & 4,748 & 391 & 20.1 & 1.5 & 0.99 & 0.080 \\
+\quad Linear & mo\_val\_mean & 4,748 & 428 & 20.0 & 1.5 & 1.00 & 0.025 \\
+\quad Linear & mo\_val\_worst & 4,748 & 351 & 19.8 & 2.0 & 0.99 & 0.059 \\
+\quad Linear & mo\_bt\_mean & 4,748 & 398 & 20.1 & 1.4 & 0.99 & 0.063 \\
+\quad Linear & main & 4,748 & 246 & 19.0 & 3.0 & 0.66 & 0.165 \\
+\quad Linear & main\_mo & 4,748 & 244 & 18.9 & 3.1 & 0.66 & 0.142 \\
+\quad Structural & single & 4,748 & 532 & 23.4 & 4.7 & 0.91 & 0.127 \\
+\quad Structural & mo\_val\_mean & 4,748 & 694 & 23.2 & 5.0 & 1.00 & 0.033 \\
+\quad Structural & mo\_val\_worst & 4,748 & 493 & 22.7 & 6.1 & 0.91 & 0.116 \\
+\quad Structural & mo\_bt\_mean & 4,748 & 552 & 23.5 & 4.5 & 0.94 & 0.103 \\
+\quad Structural & main & 4,748 & 265 & 22.1 & 6.5 & 0.63 & 0.182 \\
+\quad Structural & main\_mo & 4,748 & 290 & 21.8 & 7.0 & 0.63 & 0.166 \\
+\quad Structural-linear & single & 4,748 & 649 & 22.8 & 9.2 & 0.78 & 0.195 \\
+\quad Structural-linear & mo\_val\_mean & 4,748 & 847 & 22.4 & 10.4 & 0.96 & 0.112 \\
+\quad Structural-linear & mo\_val\_worst & 4,748 & 561 & 19.4 & 17.7 & 0.79 & 0.196 \\
+\quad Structural-linear & mo\_bt\_mean & 4,748 & 665 & 23.2 & 8.4 & 0.84 & 0.162 \\
+\quad Structural-linear & main & 4,748 & 314 & 19.1 & 17.9 & 0.46 & 0.237 \\
+\quad Structural-linear & main\_mo & 4,748 & 310 & 18.7 & 19.3 & 0.46 & 0.221 \\
+\quad ETS & single & 4,748 & 1,601 & 1.3 & 5.4 & 0.72 & 0.251 \\
+\quad ETS & mo\_val\_mean & 4,748 & 2,023 & 0.3 & 6.4 & 0.98 & 0.066 \\
+\quad ETS & mo\_val\_worst & 4,748 & 1,431 & 1.1 & 5.6 & 0.73 & 0.241 \\
+\quad ETS & mo\_bt\_mean & 4,748 & 1,468 & 1.3 & 5.6 & 0.79 & 0.252 \\
+\quad ETS & main & 4,748 & 801 & 0.8 & 6.1 & 0.27 & 0.330 \\
+\quad ETS & main\_mo & 4,748 & 821 & 0.6 & 6.4 & 0.27 & 0.323 \\
+\multicolumn{8}{@{}l}{\textit{Favorita, earthquake origins}} \\
+\quad Linear & single & 4,748 & 513 & 12.0 & 4.4 & 0.98 & 0.188 \\
+\quad Linear & mo\_val\_mean & 4,748 & 506 & 13.3 & 2.5 & 1.00 & 0.073 \\
+\quad Linear & mo\_val\_worst & 4,748 & 386 & 12.6 & 3.7 & 0.98 & 0.126 \\
+\quad Linear & mo\_bt\_mean & 4,748 & 525 & 12.7 & 3.4 & 0.99 & 0.129 \\
+\quad Linear & main & 4,748 & 285 & 7.3 & 11.0 & 0.26 & 0.326 \\
+\quad Linear & main\_mo & 4,748 & 272 & 7.4 & 10.9 & 0.26 & 0.311 \\
+\quad Structural & single & 4,748 & 1,097 & $-$11.6 & 34.7 & 0.80 & 0.198 \\
+\quad Structural & mo\_val\_mean & 4,748 & 1,099 & $-$10.0 & 32.5 & 0.93 & 0.095 \\
+\quad Structural & mo\_val\_worst & 4,748 & 779 & $-$7.7 & 31.9 & 0.89 & 0.096 \\
+\quad Structural & mo\_bt\_mean & 4,748 & 1,069 & $-$10.5 & 33.6 & 0.87 & 0.164 \\
+\quad Structural & main & 4,748 & 537 & 7.2 & 19.1 & 0.48 & 0.247 \\
+\quad Structural & main\_mo & 4,748 & 507 & 7.9 & 17.9 & 0.49 & 0.219 \\
+\quad Structural-linear & single & 4,748 & 965 & 15.7 & 13.4 & 0.87 & 0.160 \\
+\quad Structural-linear & mo\_val\_mean & 4,748 & 1,027 & 15.7 & 14.1 & 0.94 & 0.064 \\
+\quad Structural-linear & mo\_val\_worst & 4,748 & 819 & 16.6 & 13.8 & 0.92 & 0.099 \\
+\quad Structural-linear & mo\_bt\_mean & 4,748 & 947 & 16.6 & 12.7 & 0.90 & 0.142 \\
+\quad Structural-linear & main & 4,748 & 494 & 17.4 & 12.4 & 0.59 & 0.206 \\
+\quad Structural-linear & main\_mo & 4,748 & 488 & 17.3 & 13.2 & 0.59 & 0.170 \\
+\quad ETS & single & 4,721 & 1,722 & 0.4 & 8.5 & 0.68 & 0.316 \\
+\quad ETS & mo\_val\_mean & 4,721 & 2,114 & $-$1.3 & 10.2 & 0.90 & 0.167 \\
+\quad ETS & mo\_val\_worst & 4,721 & 1,347 & 3.1 & 5.8 & 0.77 & 0.133 \\
+\quad ETS & mo\_bt\_mean & 4,721 & 2,015 & $-$0.5 & 9.3 & 0.89 & 0.211 \\
+\quad ETS & main & 4,721 & 1,050 & $-$1.1 & 11.3 & 0.17 & 0.386 \\
+\quad ETS & main\_mo & 4,721 & 1,038 & $-$0.8 & 11.0 & 0.17 & 0.372 \\
+\bottomrule
+\end{longtable}

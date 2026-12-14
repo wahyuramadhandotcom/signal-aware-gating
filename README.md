@@ -1,100 +1,150 @@
 # Signal-aware gating for residual hybrid forecasting
 
-Working title: *When Validation Gains Mislead: Signal-Aware Gating for Residual Hybrid
-Forecasting across Pharmaceutical and Retail Demand Regimes.*
+Code, run records and result tables of the paper *When do validation gains mislead? A
+pre-registered test of signal-aware gating in residual hybrid demand forecasting*.
 
-**Status: pre-registered.** The study plan `prereg/PREREGISTRATION.md` is frozen at
-the git tag `prereg-v1` and archived on Zenodo, doi:10.5281/zenodo.25109070
-(https://doi.org/10.5281/zenodo.25109070). It was
-registered before any model was fitted on the confirmation datasets (M5, Favorita). The
-confirmatory runs (`tools/s3_run.py --mode confirm`) refuse to run on a commit that does
-not contain the tag. No confirmatory result exists yet.
+- **Status:** confirmatory study completed. The study plan `prereg/PREREGISTRATION.md` was
+  frozen at the git tag `prereg-v1` and archived on Zenodo before any model was fitted on
+  the confirmation datasets (M5, Favorita): doi:10.5281/zenodo.25109070.
+- **Confirmatory runs:** 134 jobs (53 M5, 81 Favorita), all from commit `04eabaa`, record
+  in `results/stage3/confirm/run_log.csv`.
+- **Every decision after registration** is logged in `docs/decision_log.md` (D1 to D39).
+- **Assembled:** 14 December 2026.
+- **Contact:** Wahyu Ramadhan, Universitas Islam Negeri Mataram, wahyu@uinmataram.ac.id.
 
-## Question
+## Special requirements (read first)
 
-Residual hybrid models add a second-stage correction to a first-stage forecast, and a
-gate weight chosen on validation data decides how much of that correction is used.
-Earlier work found that a validation gain predicts a test gain when the residuals carry
-learnable signal, and does not when they do not. This repository develops and tests a
-gating rule that uses the correction only when the residual signal is demonstrably
-present, fixes that rule before seeing the confirmation data, and evaluates it on data
-not used to design it.
+- **Same operating system for bit-identical results.** Tree-based models reproduce bit for
+  bit only on the same operating system (`external/arlrx/REPRODUCE.md`, section 7). All
+  reported numbers come from the reference machine below (Windows). On Linux the analysis
+  of the stored jobs agrees to machine precision (decision D37a), but re-fitted models can
+  differ slightly.
+- **Runtime.** Re-running all confirmatory jobs takes about 13 hours on the reference
+  machine (M5 about 1.1 h, Favorita about 12.1 h). Runs are resumable (`--max-hours`).
+- **Data are not redistributed.** The four datasets must be downloaded from Kaggle (see
+  Data). The job stores (prediction arrays, about 1.4 GB) are not published because they
+  are derived from these data; they are rebuilt by the runner, and their SHA-256 are in
+  `results/stage3/confirm/jobs_manifest.csv`.
+- No GPU, no special memory or parallel set-up is needed (`--n-jobs` is optional).
 
-| Group | Datasets | Role |
-|---|---|---|
-| Development | PharmaSales, Rossmann | the rule is examined here (exploratory) |
-| Confirmation | M5, Favorita | the pre-registered rule is tested here |
+## Computing environment
 
-## Relation to AR-LRX
+| Item | Reference machine |
+|---|---|
+| Operating system | Windows (platform string `Windows-10-10.0.22621-SP0`) |
+| Processor | Intel Core i7-6700T, 2.8 GHz, CPU only |
+| Language | Python 3.10.11 |
+| Packages | exact versions in `requirements.txt` (numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2, xgboost 3.2.0, lightgbm 4.7.0, statsmodels 0.14.6, matplotlib 3.10.9, tabulate 0.9.0, py7zr 1.1.4) |
+| Seed | 42 (stage-two seeds 1 to 4 in the seed sensitivity analysis) |
 
-The first-stage models, the residual hybrid, the experimental protocol (rules C1 to C8)
-and the development results come from the AR-LRX repository, included as a git submodule
-pinned to tag `v1.0-dissertation-code` (public code-only release, see decision D13r):
-
-- code: `external/arlrx`
-- paper: W. Ramadhan et al., AR-LRX: Robustness of Adaptive Residual Linear
-  Regression-XGBoost Forecasting Across Pharmaceutical and Retail Demand Regimes,
-  *International Journal of Intelligent Engineering and Systems*, 2026,
-  doi:10.22266/ijies2026.1130.54
-
-The AR-LRX code is used unchanged. New components (signal-aware and multi-origin gates,
-an exponential smoothing first stage, M5 and Favorita builders) live in `src/sag/` and
-`tools/`.
-
-## Layout
-
-```
-external/arlrx/              AR-LRX submodule (tag v1.0-dissertation-code)
-data/dev/arlrx_results/      copy of AR-LRX results/, incl. prediction archives (not tracked)
-data/dev/arlrx_results.sha256  SHA-256 manifest of that copy (tracked)
-data/raw/                    M5 and Favorita, downloaded by script (not tracked)
-src/sag/                     new code
-tools/                       scripts, numbered by stage (s1_*, s2_*, ...)
-prereg/                      pre-registration (PREREGISTRATION.md, tag prereg-v1)
-results/                     outputs of this repository
-```
-
-## Setup (reference machine: Windows, Python 3.10.11, CPU only)
+Recreate the environment:
 
 ```
 git clone --recurse-submodules https://github.com/wahyuramadhandotcom/signal-aware-gating.git
 cd signal-aware-gating
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate          (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
 ```
 
-Tree-based models reproduce bit for bit only on the same operating system (see
-`external/arlrx/REPRODUCE.md`, section 7). Every reported number comes from the
-reference machine.
+## Repository structure
+
+```
+external/arlrx/     AR-LRX code, git submodule pinned to tag v1.0-dissertation-code
+src/sag/            new components: signal-aware and multi-origin gates, ETS first stage,
+                    M5 and Favorita panel builders, origins, inference (H1 to H7)
+tools/              scripts, numbered by stage (s1_* development, s2_* data and checks,
+                    s3_* confirmatory runs and analysis, s4_* summaries and checks,
+                    s5_* figure and paper tables)
+prereg/             pre-registration (frozen at tag prereg-v1)
+data/manifests/     SHA-256 manifests of the raw data (tracked)
+data/raw/           raw datasets (not tracked; downloaded by the user)
+data/dev/           copy of the AR-LRX results used in development (not tracked)
+results/stage1/     development analyses (PharmaSales, Rossmann)
+results/stage2/     data audits, runtime pilot, code checks on pseudo splits
+results/stage3/     runner checks, pseudo runs and the confirmatory runs (confirm/)
+results/stage4/     sensitivity summaries, exploratory diagnosis, decision check
+results/figures/    Figure 1 of the paper
+results/paper_tables/  LaTeX tables and number macros of the paper
+docs/decision_log.md   every decision with date and reason
+```
 
 ## Data
 
-Competition and public datasets are **not redistributed** in this repository. Download
-them from their sources (Rossmann, M5 and Favorita from Kaggle after accepting the
-competition rules; PharmaSales from its Kaggle dataset page), put them unmodified in
-`data/raw/<name>/`, and verify them against `data/manifests/<name>.sha256`.
+| Dataset | Role | Source | Files expected in | Manifest |
+|---|---|---|---|---|
+| PharmaSales | development | Kaggle dataset "Pharma sales data", doi:10.34740/KAGGLE/DS/466126 | `data/raw/pharma-sales/` | `data/manifests/pharma_sales.sha256` |
+| Rossmann | development | https://www.kaggle.com/competitions/rossmann-store-sales | `data/raw/rossmann/` | `data/manifests/rossmann.sha256` |
+| M5 | confirmation | https://www.kaggle.com/competitions/m5-forecasting-accuracy | `data/raw/m5/` (the zip as downloaded) | `data/manifests/m5.sha256` |
+| Favorita | confirmation | https://www.kaggle.com/competitions/favorita-grocery-sales-forecasting | `data/raw/favorita/` (the zip as downloaded) | `data/manifests/favorita.sha256` |
 
-## Development data
-
-The prediction archives of AR-LRX are not tracked by git. Copy the `results/` folder of
-an AR-LRX checkout at tag `v1.0-dissertation` that contains them to
-`data/dev/arlrx_results/`, then verify the copy:
+The competition data may be used for research but not redistributed (competition rules,
+sections 7A and 7B); downloading them requires a Kaggle account and accepting the rules.
+No cost is involved. Put the files unmodified in the folders above, then:
 
 ```
-python tools/make_dev_manifest.py --check
+python tools/s2_00_m5_manifest.py          # unpack M5 and check it (--check to verify only)
+python tools/s2_10_favorita_prepare.py     # unpack Favorita, check it, aggregate to
+                                           # store x family x day (data/raw/favorita/derived/)
 ```
 
-The check must report `OK: 182 files`.
+The panels (70 M5 store x department series; 1,187 Favorita store x family series) are
+built from these files inside the runner by `src/sag/m5.py` and `src/sag/favorita.py`;
+the leakage audits are `tools/s2_01_m5_audit.py` and `tools/s2_11_favorita_audit.py`.
 
-## Related publication
+**Development data.** Stage 1 uses the prediction archives of the AR-LRX study, which are
+not tracked by git. They are rebuilt by running the AR-LRX code (`external/arlrx`,
+`REPRODUCE.md`) on PharmaSales and Rossmann and copying its `results/` folder to
+`data/dev/arlrx_results/`; `python tools/make_dev_manifest.py --check` must then report
+`OK: 182 files`. The development results themselves are tracked in `results/stage1/`
+(except the large `.npz` traces).
 
-W. Ramadhan et al., Machine learning approaches for pharmaceutical demand forecasting:
-a bibliometric and systematic review of methods and research trends, *Ingénierie des
-Systèmes d'Information* 31(1):179-191, 2026, doi:10.18280/isi.310117.
+## Reproducing the confirmatory results
+
+```
+python tools/s3_run.py --mode confirm --dataset m5 --n-jobs 4
+python tools/s3_run.py --mode confirm --dataset favorita --n-jobs 4 --max-hours 3   (repeat until done)
+python tools/s3_analyse.py --mode confirm                 # hypotheses and tables
+python tools/s4_00_sensitivity_summary.py                 # sensitivity summaries
+python tools/s4_01_ets_favorita_diagnosis.py              # exploratory (Section 6)
+python tools/s4_03_check_decisions.py                     # re-derives the decisions
+python tools/s5_00_fig_f2_tradeoff.py                     # figure
+python tools/s5_01_paper_tables.py                        # LaTeX tables and numbers
+```
+
+The runner refuses confirmatory runs on a commit that does not contain the tag
+`prereg-v1`. To compare a new job store with the reported one, use
+`python tools/s4_02_compare_runs.py --a results/stage3/confirm --b <new store>`
+(field by field; arrays must be bit-identical).
+
+## Where each table and figure comes from
+
+| Paper | File | Script |
+|---|---|---|
+| Table 1 (development evidence) | `results/stage1/s1b_rules.csv`, `s1c_stability.csv`, `s1g_rules.csv`; registration section 1 | `tools/s1b_dev_analysis.py`, `s1c_origin_analysis.py`, `s1g_ets_analysis.py` |
+| Table 2 (datasets and splits) | `results/stage2/m5_audit.json`, `favorita_audit.json`; `src/sag/origins.py` | `tools/s2_01_m5_audit.py`, `s2_11_favorita_audit.py` |
+| Table 3 (hypotheses) | registration section 9 | none (abridged text) |
+| Table 4 (hypothesis tests) | `results/stage3/confirm/analysis/tab_hypotheses.csv` -> `results/paper_tables/t4_hypotheses.tex` | `tools/s3_analyse.py`, `s5_01_paper_tables.py` |
+| Table 5 (protection and opportunity) | `results/stage4/sensitivity_rules.csv` -> `t5_tradeoff.tex` | `tools/s4_00_sensitivity_summary.py`, `s5_01_paper_tables.py` |
+| Table 6 (seeds) | `results/stage4/sensitivity_seeds.csv` -> `t6_seeds.tex` | `tools/s4_00_sensitivity_summary.py`, `s5_01_paper_tables.py` |
+| Table 7 (accuracy) | `results/stage3/confirm/analysis/tab_accuracy.csv` -> `t7_accuracy.tex` | `tools/s3_analyse.py`, `s5_01_paper_tables.py` |
+| Figure 1 (trade-off) | `results/figures/f2_protection_opportunity.pdf` | `tools/s5_00_fig_f2_tradeoff.py` |
+| Section 6 numbers | `results/stage4/ets_favorita_*` | `tools/s4_01_ets_favorita_diagnosis.py` |
+| Supplementary Tables S1 to S3 | `tab_accuracy.csv`, `tab_multiorigin.csv`, `tab_panel_level.csv` -> `s1_*.tex` to `s3_*.tex` | `tools/s3_analyse.py`, `s5_01_paper_tables.py` |
+| Numbers in the text | `results/paper_tables/numbers.tex` | `tools/s5_01_paper_tables.py` |
+
+## Related publications
+
+- W. Ramadhan et al., AR-LRX: Robustness of adaptive residual linear regression-XGBoost
+  forecasting across pharmaceutical and retail demand regimes, *International Journal of
+  Intelligent Engineering and Systems* 19(11), 2026, doi:10.22266/ijies2026.1130.54 (the
+  AR-LRX code in `external/arlrx` is used unchanged).
+- W. Ramadhan et al., Machine learning approaches for pharmaceutical demand forecasting: a
+  bibliometric and systematic review of methods and research trends, *Ingénierie des
+  Systèmes d'Information* 31(1):179-191, 2026, doi:10.18280/isi.310117.
 
 ## Licence
 
-Code in this repository: MIT licence (`LICENSE`). Documents and result tables
-(`prereg/`, `docs/`, `results/`): CC BY 4.0. The datasets are not part of this
-repository and keep their own licences and competition rules.
+Code: MIT licence (`LICENSE`). Documents and result tables (`prereg/`, `docs/`,
+`results/`): CC BY 4.0. The datasets are not part of this repository and keep their own
+licences and competition rules.
